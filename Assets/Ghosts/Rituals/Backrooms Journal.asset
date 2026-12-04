@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47562331eb8e4ae9b8602bb2935370c5, type: 3}
+  m_Name: Backrooms Journal
+  m_EditorClassIdentifier: 
+  title: "Found Notes"
+  subtitle: "Recovered from the previous owner of this book."
+  leftText: "<i>Day 1.</i> Clipped through a wall at my aunt's house. Funny story. Looking for the way back.\n\n<i>Day 3.</i> All the rooms look the same but I keep finding the same chair. I have started naming it. It is called Gerald.\n\n<i>Day 9.</i> There is a tall dark man who stands very still when I look at him. He is closer every time I turn around."
+  rightText: "<i>Day 14.</i> Gerald is gone. Someone made it very big. Why would someone make a chair that big.\n\n<i>Day 22.</i> I stopped turning around.\n\n<i>Day 23.</i> He is right behind me now. I can feel him breathing on my neck. It is honestly quite warm. I think\n\n<i>Day</i>\n\n<size=60%>please put this book back where you found it</size>"

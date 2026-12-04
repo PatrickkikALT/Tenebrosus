@@ -1,12 +1,11 @@
 using UnityEngine;
 
-public class LightSwitch : MonoBehaviour
+public class LightSwitch : MonoBehaviour, IInteractable
 {
     [SerializeField] private Room room;
     [SerializeField] private Transform lever;
     [SerializeField] private float leverOffset = 0.2f;
 
-    public string Prompt => room.LightsOn ? "[E] Turn off the lights" : "[E] Turn on the lights";
 
     private void Update()
     {
@@ -15,7 +14,12 @@ public class LightSwitch : MonoBehaviour
         lever.localPosition = position;
     }
 
-    public void Toggle()
+    public string GetPrompt(PlayerInteractor player)
+    {
+        return room.LightsOn ? "[E] Turn off the lights" : "[E] Turn on the lights";
+    }
+
+    public void Interact(PlayerInteractor player)
     {
         room.ToggleLights();
     }

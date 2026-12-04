@@ -45,7 +45,7 @@ public class CameraMovement : MonoBehaviour
         }
 
         if (!ctx.performed || !canMove) return;
-        Look(value * mouseSensitivity);
+        Look(value * (mouseSensitivity * GameSettings.MouseSensitivity));
     }
 
     private void Look(Vector2 delta)

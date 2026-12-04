@@ -37,7 +37,7 @@ public class Room : MonoBehaviour
         Bounds bounds = area.bounds;
         return new Vector3(
             Random.Range(bounds.min.x + 0.5f, bounds.max.x - 0.5f),
-            height,
+            bounds.min.y + height,
             Random.Range(bounds.min.z + 0.5f, bounds.max.z - 0.5f));
     }
 

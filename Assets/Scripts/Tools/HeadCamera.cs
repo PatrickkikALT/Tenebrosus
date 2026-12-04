@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
-public class HeadCamera : Carryable
+public class HeadCamera : Carryable, IInteractable
 {
     [SerializeField] private GameObject model;
     [SerializeField] private Light infraredLight;
@@ -32,6 +32,16 @@ public class HeadCamera : Carryable
         bool active = NightVisionActive;
         infraredLight.enabled = active;
         nightVisionVolume.weight = active ? 1f : 0f;
+    }
+
+    public string GetPrompt(PlayerInteractor player)
+    {
+        return $"[E] Wear {DisplayName}";
+    }
+
+    public void Interact(PlayerInteractor player)
+    {
+        Wear(player.CameraTransform);
     }
 
     public void Wear(Transform mount)

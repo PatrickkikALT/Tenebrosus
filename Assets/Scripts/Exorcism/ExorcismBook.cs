@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 public class ExorcismBook : Carryable
 {
@@ -34,7 +36,14 @@ public class ExorcismBook : Carryable
     [SerializeField] private Color sacrificeColor = new(0.42f, 0.2f, 0.05f);
     [SerializeField] private Color translationColor = new(0.35f, 0.3f, 0.25f);
 
+    [Header("Investigation")] [SerializeField] private Camera viewCamera;
+    [SerializeField] private CameraMovement look;
+    [SerializeField] private Color foundColor = new(0.18f, 0.45f, 0.2f);
+    [SerializeField] private Color ruledOutColor = new(0.62f, 0.16f, 0.12f);
+
     private readonly StringBuilder _builder = new();
+    private readonly EvidenceState[] _evidence = new EvidenceState[EvidenceNames.All.Length];
+    private readonly HashSet<int> _crossedOut = new();
     private int _flipDirection;
     private float _flipProgress = 1f;
     private int _flipTarget;
@@ -46,6 +55,7 @@ public class ExorcismBook : Carryable
     private RitualState _shownState;
     private int _shownStep = -1;
 
+    public bool IsInspecting => _inspecting;
     private bool IsOpen => IsHeld && _page >= 0 && _page < pages.Length;
     private int ShownPage => Mathf.Clamp(_page, 0, pages.Length - 1);
 
@@ -56,7 +66,7 @@ public class ExorcismBook : Carryable
     {
         readingLight.enabled = IsHeld;
         if (IsHeld) FollowPose();
-        else _inspecting = false;
+        else if (_inspecting) SetInspecting(false);
         if (_flipProgress < 1f) AnimateFlip();
         AnimateCovers();
         if (_shownPage != ShownPage || _shownStep != ritual.StepIndex ||
@@ -67,14 +77,32 @@ public class ExorcismBook : Carryable
     public void OnInspect(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed || !IsHeld || !movement.canMove) return;
-        _inspecting = !_inspecting;
+        SetInspecting(!_inspecting);
+    }
+
+    public void OpenInvestigation()
+    {
+        if (!IsHeld || !Settled) return;
+        int index = System.Array.FindIndex(pages, page => page is InvestigationPage);
+        if (index >= 0) _page = index;
+    }
+
+    private void SetInspecting(bool inspecting)
+    {
+        _inspecting = inspecting;
+        look.canMove = !inspecting;
+        if (inspecting) look.UnlockCamera();
+        else look.LockCamera();
     }
 
     public void OnTurnPage(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !IsHeld || !movement.canMove || !Settled) return;
+        if (!ctx.performed || !IsHeld || !movement.canMove) return;
         float direction = ctx.ReadValue<float>();
         if (Mathf.Abs(direction) < 0.01f) return;
+        if (_inspecting && ctx.control is ButtonControl && ctx.control.device is Mouse &&
+            TryClickLink(direction > 0f ? 2 : 1)) return;
+        if (!Settled) return;
         _flipDirection = direction > 0f ? 1 : -1;
         int target = Mathf.Clamp(_page + _flipDirection, -1, pages.Length);
         if (target == _page) return;
@@ -158,7 +186,20 @@ public class ExorcismBook : Carryable
             return;
         }
 
+        if (page is InvestigationPage)
+        {
+            side.Verses.text = EvidenceList();
+            return;
+        }
+
         ExorcismRitualData data = (ExorcismRitualData)page;
+        GhostType ghost = data.GhostType;
+        side.Title.text = IsSuspect(index) ? data.Title : $"<s>{data.Title}</s>";
+        _builder.Clear();
+        _builder.Append(data.Subtitle).Append("\n<size=70%><smallcaps>Evidence</smallcaps>   ");
+        AppendEvidence(ghost);
+        _builder.Append("</size>");
+        side.Flavor.text = _builder.ToString();
         side.Verses.text = Verses(data, 0, data.Steps.Length / 2);
     }
 
@@ -169,6 +210,12 @@ public class ExorcismBook : Carryable
         if (page is IntroductionPage introduction)
         {
             side.Verses.text = introduction.RightText;
+            return;
+        }
+
+        if (page is InvestigationPage)
+        {
+            side.Verses.text = SuspectList();
             return;
         }
 
@@ -207,6 +254,137 @@ public class ExorcismBook : Carryable
         }
 
         return _builder.ToString();
+    }
+
+    private bool TryClickLink(int step)
+    {
+        Vector2 pointer = Mouse.current.position.ReadValue();
+        string id = FindLink(leftPage.Verses, pointer) ?? FindLink(rightPage.Verses, pointer);
+        if (id == null) return false;
+
+        int index = int.Parse(id[1..]);
+        switch (id[0])
+        {
+            case 'e':
+                _evidence[index] = (EvidenceState)(((int)_evidence[index] + step) % 3);
+                break;
+            case 'g':
+                if (!_crossedOut.Remove(index)) _crossedOut.Add(index);
+                break;
+            case 'p':
+                if (Settled) _page = index;
+                return true;
+        }
+
+        Render();
+        return true;
+    }
+
+    private string FindLink(TMP_Text text, Vector2 pointer)
+    {
+        int link = TMP_TextUtilities.FindIntersectingLink(text, pointer, viewCamera);
+        return link < 0 ? null : text.textInfo.linkInfo[link].GetLinkID();
+    }
+
+    private bool IsSuspect(int pageIndex)
+    {
+        return !_crossedOut.Contains(pageIndex) && IsPossible(((ExorcismRitualData)pages[pageIndex]).GhostType);
+    }
+
+    private EvidenceType Marked(EvidenceState state)
+    {
+        EvidenceType mask = EvidenceType.None;
+        for (int i = 0; i < _evidence.Length; i++)
+            if (_evidence[i] == state)
+                mask |= EvidenceNames.All[i];
+        return mask;
+    }
+
+    private bool IsPossible(GhostType ghost)
+    {
+        EvidenceType found = Marked(EvidenceState.Found);
+        return (ghost.Evidence & found) == found && (ghost.Evidence & Marked(EvidenceState.RuledOut)) == 0;
+    }
+
+    private string EvidenceList()
+    {
+        _builder.Clear();
+        _builder.Append("<line-height=175%>");
+        for (int i = 0; i < _evidence.Length; i++)
+        {
+            string evidenceName = EvidenceNames.Get(EvidenceNames.All[i]);
+            _builder.Append("<link=\"e").Append(i).Append("\">");
+            switch (_evidence[i])
+            {
+                case EvidenceState.Found:
+                    OpenColor(foundColor).Append(evidenceName)
+                        .Append("<pos=70%><size=70%><smallcaps>found</smallcaps></size></color>");
+                    break;
+                case EvidenceState.RuledOut:
+                    OpenColor(ruledOutColor).Append("<alpha=#99><s>").Append(evidenceName)
+                        .Append("</s><pos=70%><size=70%><smallcaps>ruled out</smallcaps></size><alpha=#FF></color>");
+                    break;
+                default:
+                    _builder.Append(evidenceName).Append("<pos=70%><alpha=#44><size=70%>-</size><alpha=#FF>");
+                    break;
+            }
+
+            _builder.Append("</link>\n");
+        }
+
+        return _builder.ToString();
+    }
+
+    private string SuspectList()
+    {
+        int total = 0;
+        int possible = 0;
+        GhostType lastPossible = null;
+        for (int i = 0; i < pages.Length; i++)
+        {
+            if (pages[i] is not ExorcismRitualData data) continue;
+            total++;
+            if (!IsSuspect(i)) continue;
+            possible++;
+            lastPossible = data.GhostType;
+        }
+
+        _builder.Clear();
+        _builder.Append("<size=80%><i>").Append(possible switch
+        {
+            0 => "No ghost matches this evidence.",
+            1 => $"Only the <b>{lastPossible.GhostName}</b> fits.",
+            _ => $"{possible} of {total} ghosts still fit."
+        }).Append("</i></size>\n\n<line-height=140%>");
+
+        for (int i = 0; i < pages.Length; i++)
+        {
+            if (pages[i] is not ExorcismRitualData data) continue;
+            _builder.Append("<link=\"g").Append(i).Append("\">");
+            if (IsSuspect(i)) _builder.Append(data.GhostType.GhostName);
+            else _builder.Append("<alpha=#44><s>").Append(data.GhostType.GhostName).Append("</s><alpha=#FF>");
+            _builder.Append("</link><pos=85%><link=\"p").Append(i).Append("\"><size=70%>").Append(i + 1)
+                .Append("</size></link>\n");
+        }
+
+        return _builder.ToString();
+    }
+
+    private void AppendEvidence(GhostType ghost)
+    {
+        bool first = true;
+        foreach (EvidenceType evidence in EvidenceNames.All)
+        {
+            if (!ghost.Has(evidence)) continue;
+            if (!first) _builder.Append(",  ");
+            first = false;
+            string evidenceName = EvidenceNames.Get(evidence);
+            if ((Marked(EvidenceState.Found) & evidence) != 0)
+                OpenColor(foundColor).Append("<b>").Append(evidenceName).Append("</b></color>");
+            else if ((Marked(EvidenceState.RuledOut) & evidence) != 0)
+                OpenColor(ruledOutColor).Append("<s>").Append(evidenceName).Append("</s></color>");
+            else _builder.Append(evidenceName);
+        }
     }
 
     private StringBuilder OpenColor(Color color)

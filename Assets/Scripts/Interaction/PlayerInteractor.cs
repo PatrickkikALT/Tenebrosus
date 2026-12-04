@@ -24,6 +24,7 @@ public class PlayerInteractor : MonoBehaviour
     public Carryable Held => _slots[ActiveSlot];
     public string Prompt { get; private set; } = "";
     public ExorcismBook Book { get; private set; }
+    public Transform CameraTransform => camera;
 
     private bool HasEmptySlot => Array.IndexOf(_slots, null) >= 0;
 
@@ -39,6 +40,11 @@ public class PlayerInteractor : MonoBehaviour
         Prompt = BuildPrompt();
     }
 
+    public void ClearHeld()
+    {
+        _slots[ActiveSlot] = null;
+    }
+
     public Carryable GetSlot(int index)
     {
         return _slots[index];
@@ -47,6 +53,7 @@ public class PlayerInteractor : MonoBehaviour
     public void OnUse(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed || !movement.canMove) return;
+        if (Book != null && Book.IsInspecting) return;
         if (Held is RitualChalk)
         {
             if (_hasHit && _hit.normal.y >= minPlaceNormalY) ritual.DrawSite(_hit.point, camera.position);
@@ -55,6 +62,22 @@ public class PlayerInteractor : MonoBehaviour
 
         if (Held is Tool tool)
             tool.Use();
+    }
+
+    public void OnInspectBook(InputAction.CallbackContext ctx)
+    {
+        if (Book != null) Book.OnInspect(ctx);
+    }
+
+    public void OnJournal(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.performed || Book == null) return;
+        Book.OpenInvestigation();
+    }
+
+    public void OnTurnPage(InputAction.CallbackContext ctx)
+    {
+        if (Book != null) Book.OnTurnPage(ctx);
     }
 
     public void OnNextSlot(InputAction.CallbackContext ctx)
@@ -72,30 +95,16 @@ public class PlayerInteractor : MonoBehaviour
     public void OnInteract(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed || !movement.canMove || !_hasHit) return;
-        if (_hit.collider.TryGetComponent(out LightSwitch lightSwitch))
+        if (_hit.collider.TryGetComponent(out IInteractable interactable))
         {
-            lightSwitch.Toggle();
-            return;
-        }
-
-        if (_hit.collider.TryGetComponent(out HeadCamera headCamera))
-        {
-            headCamera.Wear(camera);
-            return;
-        }
-
-        if (_hit.collider.TryGetComponent(out SacrificeAltar altar))
-        {
-            if (Book != null && !ritual.IsActive)
-                ritual.Begin(ritual.FindTarget());
-            else if (Held is RitualItem offering && altar.Offer(offering))
-                _slots[ActiveSlot] = null;
+            interactable.Interact(this);
             return;
         }
 
         Carryable carryable = _hit.collider.GetComponentInParent<Carryable>();
         if (carryable is ExorcismBook book)
         {
+            if (Book != null) Book.Place(book.SurfacePoint, book.transform.rotation);
             book.PickUp(offHand);
             SetHeldLayer(book);
             Book = book;
@@ -159,12 +168,8 @@ public class PlayerInteractor : MonoBehaviour
     private string BuildPrompt()
     {
         if (!_hasHit) return "";
-        if (_hit.collider.TryGetComponent(out LightSwitch lightSwitch))
-            return lightSwitch.Prompt;
-        if (_hit.collider.TryGetComponent(out HeadCamera headCamera))
-            return $"[E] Wear {headCamera.DisplayName}";
-        if (_hit.collider.TryGetComponent(out SacrificeAltar altar))
-            return altar.Prompt(Held, Book != null);
+        if (_hit.collider.TryGetComponent(out IInteractable interactable))
+            return interactable.GetPrompt(this);
         Carryable carryable = _hit.collider.GetComponentInParent<Carryable>();
         if (carryable is ExorcismBook)
             return $"[E] Pick up {carryable.DisplayName}";

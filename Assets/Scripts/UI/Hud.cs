@@ -9,12 +9,10 @@ public class Hud : MonoBehaviour
     [SerializeField] private PlayerInteractor interactor;
     [SerializeField] private Flashlight flashlight;
     [SerializeField] private HeadCamera headCamera;
-    [SerializeField] private Journal journal;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject root;
     [SerializeField] private GameObject promptRoot;
     [SerializeField] private TMP_Text promptText;
-    [FormerlySerializedAs("toolReadingText")] [SerializeField] private TMP_Text readingText;
     [SerializeField] private GameObject messageRoot;
     [SerializeField] private TMP_Text messageText;
     private readonly StringBuilder _builder = new();
@@ -23,7 +21,7 @@ public class Hud : MonoBehaviour
 
     private void Update()
     {
-        bool visible = gameManager.IsPlaying && !journal.IsOpen;
+        bool visible = gameManager.IsPlaying;
         if (root.activeSelf != visible)
             root.SetActive(visible);
         if (!visible) return;
@@ -31,12 +29,7 @@ public class Hud : MonoBehaviour
         string prompt = interactor.Prompt;
         promptRoot.SetActive(prompt.Length > 0);
         promptText.text = prompt;
-
-        string reading = interactor.Held is Tool tool ? tool.Reading :
-            headCamera.IsWorn ? headCamera.Status : "";
-        readingText.gameObject.SetActive(reading.Length > 0);
-        readingText.text = reading;
-
+        
         _messages.RemoveAll(message => Time.time > message.until);
         messageRoot.SetActive(_messages.Count > 0);
         _builder.Clear();

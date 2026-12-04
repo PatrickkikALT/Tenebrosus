@@ -13,7 +13,6 @@ public class NoclipPortal : MonoBehaviour
     [SerializeField] private BackroomsGenerator backrooms;
     [SerializeField] private float clipDepth = 0.05f;
     [SerializeField] private Material vhsShader;
-    [SerializeField] private float rampUpDuration = 0.6f;
     [SerializeField] private float holdDuration = 0.15f;
     [SerializeField] private float rampDownDuration = 1.4f;
     [SerializeField] private float peakNoise = 0.8f;

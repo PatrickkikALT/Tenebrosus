@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47562331eb8e4ae9b8602bb2935370c5, type: 3}
+  m_Name: Backrooms Rules
+  m_EditorClassIdentifier: 
+  title: "Rules of Conduct"
+  subtitle: "Posted by management. Management has not been seen since 1996."
+  leftText: "1. Do not run in the hallways. The hallways can tell.\n\n2. Do not count the fluorescent lights out loud. They do not like to be counted.\n\n3. If a door appears where there was no door, it is not a door.\n\n4. The carpet is not wet because of water.\n\n5. If the lights go out, stay where you are. Something will come to find you. Hopefully the lights."
+  rightText: "6. Do not sleep. If you have already slept, check the room is the same room.\n\n7. Do not trust exits labelled EXIT.\n\n8. Do not trust exits not labelled EXIT.\n\n9. If you have read this rule before, you have been here longer than you think.\n\n10. This rule has been removed for your safety."

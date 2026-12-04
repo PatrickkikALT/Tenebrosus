@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47562331eb8e4ae9b8602bb2935370c5, type: 3}
+  m_Name: Backrooms Introduction
+  m_EditorClassIdentifier: 
+  title: "The Backrooms for Dummies"
+  subtitle: "Congratulations! You have noclipped out of reality. Please keep this book away from the carpet."
+  leftText: "<b>Before you panic</b>\n1. Do not panic. Panicking has been shown to add up to 14% more hallways.\n2. The carpet is damp. It has always been damp. Do not ask why.\n3. The humming is normal. If the humming stops, that is not normal.\n\n<b>Your new home</b>\nYou are standing in approximately 600 million square miles of randomly segmented office space. Every room you have seen is the room you are in."
+  rightText: "<b>Navigation</b>\nWalk in a straight line and you will arrive somewhere else. Walk in a circle and you will also arrive somewhere else.\nLeave yourself markers. They will be moved.\n\n<b>Food and water</b>\nNone. Please enjoy the wallpaper instead.\n\n<b>The exit</b>\nThe exit is described in full on the next page."

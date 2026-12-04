@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47562331eb8e4ae9b8602bb2935370c5, type: 3}
+  m_Name: Backrooms Wildlife
+  m_EditorClassIdentifier: 
+  title: "Local Wildlife"
+  subtitle: "A complete field guide to every creature in the Backrooms."
+  leftText: "<b>Shadow Freddy</b>\nTall. Dark. Very still. Found wherever you are not looking.\n\n<b>Habitat</b>\nBehind you.\n\n<b>Diet</b>\nUnknown. Nobody who found out has written it down.\n\n<b>Behaviour</b>\nShy. If you look at him he will disappear. When he comes back he will be closer. He is very patient."
+  rightText: "<b>Other species</b>\nNone. The previous edition of this guide listed several. He did not like that.\n\n<b>Is he dangerous?</b>\nOnly if you turn around.\n\n<b>What if I don't turn around?</b>\nThen he gets to stand right behind you for as long as he likes, which is what he wants.\n\n<b>Sightings</b>\nIf you are reading this, he has already seen you."

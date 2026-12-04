@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47562331eb8e4ae9b8602bb2935370c5, type: 3}
+  m_Name: Backrooms Exit
+  m_EditorClassIdentifier: 
+  title: "Finding the Exit"
+  subtitle: "As promised."
+  leftText: "There is no exit.\n\nWe apologise for the inconvenience. This page has been left intentionally hopeful.\n\n<b>Helpful tips</b>\n- Count the lights. Then count them again. Do not be alarmed if the numbers do not match.\n- That flickering panel is not trying to tell you something. Probably.\n- If you hear footsteps that match yours, stop walking. If they do not stop, start running."
+  rightText: "<b>Frequently asked questions</b>\n<i>Who is the man standing behind me?</i>\nDo not turn around.\n\n<i>I turned around. Is he gone?</i>\nHe was never gone. He is just shy.\n\n<i>He is getting closer every time.</i>\nYes.\n\n<i>What do I do?</i>\nThis book is not responsible for any injuries, jumpscares or loss of self sustained in the Backrooms. Thank you for reading."

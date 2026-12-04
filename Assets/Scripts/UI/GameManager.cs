@@ -9,7 +9,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private CameraMovement cameraMovement;
     [SerializeField] private Rigidbody playerBody;
     [SerializeField] private GhostController ghost;
-    [SerializeField] private Journal journal;
     [SerializeField] private GameObject endScreen;
     [SerializeField] private TMP_Text endTitleText;
     [SerializeField] private TMP_Text endBodyText;
@@ -53,7 +52,6 @@ public class GameManager : MonoBehaviour
     {
         if (!IsPlaying) return;
         IsPlaying = false;
-        journal.Close();
         movement.canMove = false;
         cameraMovement.canMove = false;
         playerBody.linearVelocity = Vector3.zero;

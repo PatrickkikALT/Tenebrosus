@@ -1,19 +1,27 @@
 using UnityEngine;
 
-public class SacrificeAltar : MonoBehaviour
+public class SacrificeAltar : MonoBehaviour, IInteractable
 {
     [SerializeField] private RitualController ritual;
     [SerializeField] private SacrificeDissolve dissolve;
     [SerializeField] private Transform offeringPoint;
     [SerializeField] private string displayName = "Ritual Bowl";
 
-    public string Prompt(Carryable held, bool hasBook)
+    public string GetPrompt(PlayerInteractor player)
     {
-        if (hasBook && !ritual.IsActive) return "[E] Begin the exorcism";
-        return ritual.IsAwaiting && held is RitualItem item ? $"[E] Sacrifice the {item.DisplayName}" : displayName;
+        if (player.Book != null && !ritual.IsActive) return "[E] Begin the exorcism";
+        return ritual.IsAwaiting && player.Held is RitualItem item ? $"[E] Sacrifice the {item.DisplayName}" : displayName;
     }
 
-    public bool Offer(RitualItem item)
+    public void Interact(PlayerInteractor player)
+    {
+        if (player.Book != null && !ritual.IsActive)
+            ritual.Begin(ritual.FindTarget());
+        else if (player.Held is RitualItem offering && Offer(offering))
+            player.ClearHeld();
+    }
+
+    private bool Offer(RitualItem item)
     {
         SacrificeResult result = ritual.OfferSacrifice(item.ItemType);
         if (result == SacrificeResult.Refused) return false;

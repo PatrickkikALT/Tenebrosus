@@ -42,8 +42,19 @@ public class BackroomsGenerator : MonoBehaviour
     [SerializeField] private float ceilingTextureSize = 2f;
     [SerializeField] private float wallTextureSize = 2f;
 
+    [Header("Props")]
+    [SerializeField] private GameObject[] propPrefabs;
+    [SerializeField] [Range(0f, 1f)] private float propChance = 0.18f;
+    [SerializeField] [Range(0f, 1f)] private float wallPropChance = 0.5f;
+    [SerializeField] [Range(0f, 1f)] private float embeddedChance = 0.3f;
+    [SerializeField] private float propMargin = 0.8f;
+    [SerializeField] private float propWallGap = 0.05f;
+    [SerializeField] private float embedDepth = 0.25f;
+
     [Header("Spawn")]
     [SerializeField] private float spawnHeight = 1f;
+    [SerializeField] private Carryable spawnBook;
+    [SerializeField] private Vector3 bookOffset = new(0.9f, 0f, 0.9f);
 
     private readonly Dictionary<Vector2Int, GameObject> _chunks = new();
     private readonly List<Vector2Int> _missing = new();
@@ -55,7 +66,12 @@ public class BackroomsGenerator : MonoBehaviour
     private Material[] _materials;
     private Vector2 _noiseOffset;
     private Vector3 _chunkOrigin;
+    private GameObject _currentChunk;
+    private GameObject _root;
+    private Transform _propStaging;
     private Transform _player;
+    private Vector2Int _sortCenter;
+    private System.Comparison<Vector2Int> _byDistance;
 
     public bool IsActive => _player != null;
 
@@ -63,14 +79,29 @@ public class BackroomsGenerator : MonoBehaviour
     {
         _materials = new[] { floorMaterial, ceilingMaterial, wallMaterial, lightMaterial };
         _noiseOffset = new Vector2(Hash(17, 31, 101) * 10000f, Hash(53, 7, 211) * 10000f);
+        _byDistance = (a, b) => (a - _sortCenter).sqrMagnitude.CompareTo((b - _sortCenter).sqrMagnitude);
+        _root = new GameObject("Backrooms Chunks");
+        _root.transform.SetParent(transform, false);
+        _root.SetActive(false);
+        GameObject staging = new("Backrooms Prop Staging");
+        staging.transform.SetParent(transform, false);
+        staging.SetActive(false);
+        _propStaging = staging.transform;
     }
 
-    private void Update()
+    private System.Collections.IEnumerator Start()
     {
-        if (_player == null) return;
+        CollectMissing(Vector2Int.zero);
+        foreach (Vector2Int coord in _missing.ToArray())
+        {
+            if (IsActive) yield break;
+            if (!_chunks.ContainsKey(coord)) BuildChunk(coord);
+            yield return null;
+        }
+    }
 
-        Vector2Int center = ChunkAt(_player.position);
-
+    private void CollectMissing(Vector2Int center)
+    {
         _missing.Clear();
         for (int x = -viewRadius; x <= viewRadius; x++)
         for (int z = -viewRadius; z <= viewRadius; z++)
@@ -79,7 +110,17 @@ public class BackroomsGenerator : MonoBehaviour
             if (!_chunks.ContainsKey(coord)) _missing.Add(coord);
         }
 
-        _missing.Sort((a, b) => (a - center).sqrMagnitude.CompareTo((b - center).sqrMagnitude));
+        _sortCenter = center;
+        _missing.Sort(_byDistance);
+    }
+
+    private void Update()
+    {
+        if (_player == null) return;
+
+        Vector2Int center = ChunkAt(_player.position);
+
+        CollectMissing(center);
         for (int i = 0; i < Mathf.Min(chunksPerFrame, _missing.Count); i++)
             BuildChunk(_missing[i]);
 
@@ -95,6 +136,7 @@ public class BackroomsGenerator : MonoBehaviour
     public void Enter(Rigidbody body)
     {
         _player = body.transform;
+        _root.SetActive(true);
 
         for (int x = -1; x <= 1; x++)
         for (int z = -1; z <= 1; z++)
@@ -102,6 +144,9 @@ public class BackroomsGenerator : MonoBehaviour
                 BuildChunk(new Vector2Int(x, z));
 
         Vector3 spawn = transform.TransformPoint(new Vector3(cellSize * 0.5f, spawnHeight, cellSize * 0.5f));
+        Vector3 bookPoint = transform.TransformPoint(new Vector3(cellSize * 0.5f, 0f, cellSize * 0.5f) + bookOffset);
+        spawnBook.Place(bookPoint, transform.rotation * Quaternion.Euler(0f, 35f, 0f));
+
         body.linearVelocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
         body.position = spawn;
@@ -123,7 +168,8 @@ public class BackroomsGenerator : MonoBehaviour
 
         GameObject chunk = new($"Backrooms Chunk {coord.x},{coord.y}");
         chunk.layer = gameObject.layer;
-        chunk.transform.SetParent(transform, false);
+        chunk.transform.SetParent(_root.transform, false);
+        _currentChunk = chunk;
         chunk.transform.localPosition = _chunkOrigin;
 
         _vertices.Clear();
@@ -133,6 +179,8 @@ public class BackroomsGenerator : MonoBehaviour
 
         AddFace(FloorSubmesh, Vector3.zero, new Vector3(chunkSize, 0f, 0f), new Vector3(0f, 0f, chunkSize), floorTextureSize);
         AddFace(CeilingSubmesh, new Vector3(0f, wallHeight, 0f), new Vector3(0f, 0f, chunkSize), new Vector3(chunkSize, 0f, 0f), ceilingTextureSize);
+        AddCollider(new Vector3(0f, -1f, 0f), new Vector3(chunkSize, 0f, chunkSize));
+        AddCollider(new Vector3(0f, wallHeight, 0f), new Vector3(chunkSize, wallHeight + 1f, chunkSize));
 
         float halfThickness = wallThickness * 0.5f;
         float halfPillar = pillarSize * 0.5f;
@@ -156,6 +204,9 @@ public class BackroomsGenerator : MonoBehaviour
 
             if (HasPanel(cellX, cellZ))
                 AddPanel(chunk.transform, cellX, cellZ, new Vector3(x + cellSize * 0.5f, 0f, z + cellSize * 0.5f));
+
+            if (propPrefabs.Length > 0 && (cellX != 0 || cellZ != 0) && Hash(cellX, cellZ, 7) < propChance)
+                PlaceProp(chunk.transform, cellX, cellZ, x, z);
         }
 
         Mesh mesh = new() { name = chunk.name, indexFormat = IndexFormat.UInt32 };
@@ -167,10 +218,10 @@ public class BackroomsGenerator : MonoBehaviour
             mesh.SetTriangles(_triangles[i], i);
         mesh.RecalculateBounds();
         mesh.RecalculateTangents();
+        mesh.UploadMeshData(true);
 
         chunk.AddComponent<MeshFilter>().sharedMesh = mesh;
         chunk.AddComponent<MeshRenderer>().sharedMaterials = _materials;
-        chunk.AddComponent<MeshCollider>().sharedMesh = mesh;
 
         _chunks.Add(coord, chunk);
     }
@@ -197,8 +248,90 @@ public class BackroomsGenerator : MonoBehaviour
             panelLight.gameObject.AddComponent<BackroomsLightFlicker>();
     }
 
+    private void PlaceProp(Transform chunk, int cellX, int cellZ, float x, float z)
+    {
+        GameObject prefab = propPrefabs[Mathf.FloorToInt(Hash(cellX, cellZ, 8) * propPrefabs.Length)];
+        float along = Mathf.Lerp(0.25f, 0.75f, Hash(cellX, cellZ, 10));
+        Vector3 position;
+        Quaternion rotation;
+
+        if (Hash(cellX, cellZ, 9) < wallPropChance && TryFindWall(cellX, cellZ, x, z, along, out Vector3 wallPoint, out Vector3 normal))
+        {
+            if (Hash(cellX, cellZ, 12) < embeddedChance)
+            {
+                position = wallPoint - normal * embedDepth + Vector3.up * Hash(cellX, cellZ, 13) * wallHeight * 0.8f;
+                rotation = Quaternion.Euler(Hash(cellX, cellZ, 14) * 360f, Hash(cellX, cellZ, 15) * 360f, Hash(cellX, cellZ, 16) * 360f);
+            }
+            else
+            {
+                position = wallPoint + normal * propWallGap;
+                rotation = Quaternion.LookRotation(normal, Vector3.up);
+            }
+        }
+        else
+        {
+            position = new Vector3(
+                x + Mathf.Lerp(propMargin, cellSize - propMargin, Hash(cellX, cellZ, 10)),
+                0f,
+                z + Mathf.Lerp(propMargin, cellSize - propMargin, Hash(cellX, cellZ, 11)));
+            rotation = Quaternion.Euler(0f, Hash(cellX, cellZ, 14) * 360f, 0f);
+        }
+
+        GameObject prop = Instantiate(prefab, _propStaging);
+        MonoBehaviour[] behaviours = prop.GetComponentsInChildren<MonoBehaviour>(true);
+        for (int i = behaviours.Length - 1; i >= 0; i--)
+            if (behaviours[i] is not UnityEngine.UI.Graphic)
+                DestroyImmediate(behaviours[i]);
+        prop.transform.SetParent(chunk, false);
+        prop.transform.SetLocalPositionAndRotation(position, rotation);
+        prop.transform.localScale = new Vector3(Random.Range(0.1f, 15f), Random.Range(0.1f, 15f), Random.Range(0.1f, 15f));
+        foreach (Rigidbody body in prop.GetComponentsInChildren<Rigidbody>())
+            body.isKinematic = true;
+    }
+
+    private bool TryFindWall(int cellX, int cellZ, float x, float z, float along, out Vector3 wallPoint, out Vector3 normal)
+    {
+        float halfThickness = wallThickness * 0.5f;
+        int start = Mathf.FloorToInt(Hash(cellX, cellZ, 17) * 4f);
+
+        for (int i = 0; i < 4; i++)
+        {
+            switch ((start + i) % 4)
+            {
+                case 0 when HasWestWall(cellX, cellZ):
+                    wallPoint = new Vector3(x + halfThickness, 0f, z + along * cellSize);
+                    normal = Vector3.right;
+                    return true;
+                case 1 when HasWestWall(cellX + 1, cellZ):
+                    wallPoint = new Vector3(x + cellSize - halfThickness, 0f, z + along * cellSize);
+                    normal = Vector3.left;
+                    return true;
+                case 2 when HasSouthWall(cellX, cellZ):
+                    wallPoint = new Vector3(x + along * cellSize, 0f, z + halfThickness);
+                    normal = Vector3.forward;
+                    return true;
+                case 3 when HasSouthWall(cellX, cellZ + 1):
+                    wallPoint = new Vector3(x + along * cellSize, 0f, z + cellSize - halfThickness);
+                    normal = Vector3.back;
+                    return true;
+            }
+        }
+
+        wallPoint = Vector3.zero;
+        normal = Vector3.zero;
+        return false;
+    }
+
+    private void AddCollider(Vector3 min, Vector3 max)
+    {
+        BoxCollider box = _currentChunk.AddComponent<BoxCollider>();
+        box.center = (min + max) * 0.5f;
+        box.size = max - min;
+    }
+
     private void AddBox(Vector3 min, Vector3 max)
     {
+        AddCollider(min, max);
         Vector3 size = max - min;
         Vector3 up = new(0f, size.y, 0f);
         Vector3 alongX = new(size.x, 0f, 0f);

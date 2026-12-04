@@ -29,9 +29,6 @@ public class VoiceRecognition : MonoBehaviour
     [Header("Realtime")] [SerializeField] private bool partialResults = true;
     [SerializeField] private float partialInterval = 0.5f;
 
-    [Header("Microphone")] [SerializeField] private string microphoneDevice;
-    [SerializeField] private bool pushToTalk;
-
     [Header("Voice Detection")] [SerializeField] private float minimumNoiseFloor = 0.002f;
     [SerializeField] private float startThreshold = 3f;
     [SerializeField] private float stopThreshold = 1.8f;
@@ -109,7 +106,8 @@ public class VoiceRecognition : MonoBehaviour
             return;
         }
 
-        _device = string.IsNullOrEmpty(microphoneDevice) ? Microphone.devices[0] : microphoneDevice;
+        string saved = GameSettings.MicrophoneDevice;
+        _device = System.Array.IndexOf(Microphone.devices, saved) >= 0 ? saved : Microphone.devices[0];
         Microphone.GetDeviceCaps(_device, out int minFrequency, out int maxFrequency);
         int frequency = maxFrequency == 0
             ? WhisperSampleRate
@@ -138,7 +136,7 @@ public class VoiceRecognition : MonoBehaviour
 
     public void OnPushToTalk(InputAction.CallbackContext ctx)
     {
-        if (!pushToTalk || _clip == null) return;
+        if (!GameSettings.PushToTalk || _clip == null) return;
         if (ctx.started) BeginUtterance();
         else if (ctx.canceled) _releaseRequested = true;
     }
@@ -247,12 +245,12 @@ public class VoiceRecognition : MonoBehaviour
             _utterance.AddRange(_hopBuffer);
             if (_utterance.Count >= maximumDuration * _sampleRate)
             {
-                if (!pushToTalk) _noiseFloor = Mathf.Max(_noiseFloor, Rms(_utterance) * 0.5f);
+                if (!GameSettings.PushToTalk) _noiseFloor = Mathf.Max(_noiseFloor, Rms(_utterance) * 0.5f);
                 EndUtterance();
                 return;
             }
 
-            if (pushToTalk) return;
+            if (GameSettings.PushToTalk) return;
             _quietHops = InputLevel < NoiseFloorLevel * stopThreshold ? _quietHops + 1 : 0;
             if (_quietHops >= silenceHops) EndUtterance();
             return;
@@ -262,7 +260,7 @@ public class VoiceRecognition : MonoBehaviour
         int preRollLength = preRollHops * _hopLength;
         if (_preRoll.Count > preRollLength)
             _preRoll.RemoveRange(0, _preRoll.Count - preRollLength);
-        if (pushToTalk) return;
+        if (GameSettings.PushToTalk) return;
 
         if (InputLevel > NoiseFloorLevel * startThreshold)
         {

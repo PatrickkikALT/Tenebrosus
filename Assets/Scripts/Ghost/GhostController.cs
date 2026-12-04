@@ -348,7 +348,7 @@ public class GhostController : MonoBehaviour
 
     private void Chase()
     {
-        Vector3 target = new(player.position.x, hoverHeight, player.position.z);
+        Vector3 target = player.position;
         transform.position = Vector3.MoveTowards(transform.position, target,
             huntSpeed * Type.HuntSpeedMultiplier * Time.deltaTime);
         if (Vector3.Distance(transform.position, target) <= catchDistance)

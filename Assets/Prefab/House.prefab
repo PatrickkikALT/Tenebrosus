@@ -1429,6 +1429,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Front Door
       objectReference: {fileID: 0}
+    - target: {fileID: 7951339309381836090, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8344290776409911670, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5249996
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

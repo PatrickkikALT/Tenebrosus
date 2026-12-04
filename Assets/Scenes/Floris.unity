@@ -647,6 +647,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: House
       objectReference: {fileID: 0}
+    - target: {fileID: 3928051790881765881, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
+      propertyPath: m_Name
+      value: Front Door
+      objectReference: {fileID: 0}
     - target: {fileID: 6774743833401740706, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -686,6 +690,18 @@ PrefabInstance:
     - target: {fileID: 6774743833401740706, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6867770860443917502, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
+      propertyPath: m_Name
+      value: Front Door Frame
+      objectReference: {fileID: 0}
+    - target: {fileID: 7052405863952886312, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8956280310815639140, guid: c3f21f3ab1898c5d9b6bf8a36d366153, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.5249996
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

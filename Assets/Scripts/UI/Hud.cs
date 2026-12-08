@@ -10,6 +10,7 @@ public class Hud : MonoBehaviour
     [SerializeField] private Flashlight flashlight;
     [SerializeField] private HeadCamera headCamera;
     [SerializeField] private GameManager gameManager;
+    [SerializeField] private HudMessageLibrary messages;
     [SerializeField] private GameObject root;
     [SerializeField] private GameObject promptRoot;
     [SerializeField] private TMP_Text promptText;
@@ -42,8 +43,18 @@ public class Hud : MonoBehaviour
         messageText.text = _builder.ToString();
     }
 
-    public void ShowMessage(string text, float duration = 3f)
+    public void ShowMessage(HudMessageId id, params object[] args)
     {
-        _messages.Add((text, Time.time + duration));
+        ShowMessage(messages.Get(id), args);
+    }
+
+    public void ShowMessage(HudMessage message, params object[] args)
+    {
+        _messages.Add((message.Format(args), Time.time + message.Duration));
+    }
+
+    public string Format(HudMessageId id, params object[] args)
+    {
+        return messages.Get(id).Format(args);
     }
 }

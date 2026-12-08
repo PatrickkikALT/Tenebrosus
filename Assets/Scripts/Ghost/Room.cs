@@ -6,16 +6,17 @@ public class Room : MonoBehaviour
     [SerializeField] private BoxCollider area;
     [SerializeField] private float baseTemperature = 18f;
     [SerializeField] private bool lightsOnAtStart;
+    [SerializeField] private bool canHaunt = true;
     [SerializeField] private Light[] lights;
     [SerializeField] private HauntableObject[] hauntables;
     [SerializeField] private Rigidbody[] throwables;
-
     public string RoomName => roomName;
     public float BaseTemperature => baseTemperature;
     public bool LightsOn { get; private set; }
     public Light[] Lights => lights;
     public HauntableObject[] Hauntables => hauntables;
     public Rigidbody[] Throwables => throwables;
+    public bool CanHaunt => canHaunt;
 
     private void Start()
     {

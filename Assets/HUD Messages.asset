@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 055053c9e1764f819b93d5a233dff507, type: 3}
+  m_Name: HUD Messages
+  m_EditorClassIdentifier: Assembly-CSharp::HudMessageLibrary
+  messages:
+  - id: HuntStarted
+    text: 'The lights go wild. It''s hunting you. RUN!'
+    duration: 4
+  - id: HuntEnded
+    text: 'The house falls silent again...'
+    duration: 3
+  - id: CircleEmpty
+    text: 'Nothing rests inside the circle. Bring the haunted object to it.'
+    duration: 3
+  - id: WrongTarget
+    text: 'You open the book over the {0}. Nothing answers... but something stirs.'
+    duration: 4
+  - id: RitualStarted
+    text: 'The circle ignites. Read the rite aloud.'
+    duration: 3
+  - id: RitualMistakesLeft
+    text: '{0} The ghost lashes out! ({1} mistakes left)'
+    duration: 4
+  - id: RitualLastMistake
+    text: '{0} The ghost lashes out! (1 mistake left)'
+    duration: 4
+  - id: RitualAborted
+    text: 'The circle shatters! The ghost is enraged.'
+    duration: 4
+  - id: GhostTornOut
+    text: 'Something is torn screaming from the {0}!'
+    duration: 4
+  - id: CircleNoRoom
+    text: 'There isn''t enough room to draw the circle here.'
+    duration: 3
+  - id: CircleDrawn
+    text: 'You trace the circle in chalk. Place the haunted object inside it.'
+    duration: 4
+  - id: WordsTooLate
+    text: 'The words came too late.'
+    duration: 0
+  - id: OfferingTooLate
+    text: 'The offering came too late.'
+    duration: 0
+  - id: ForcedFailure
+    text: 'Dev: forced failure.'
+    duration: 0
+  - id: OfferingWrongMoment
+    text: 'The {0} was offered at the wrong moment.'
+    duration: 0
+  - id: OfferingWrongItem
+    text: 'The flames spit the {0} back out. The wrong offering.'
+    duration: 0
+  - id: WordsFaltered
+    text: 'The words twist in your mouth. The rite falters.'
+    duration: 0
+  - id: VerseHollow
+    text: 'The verse rang hollow. Nothing was offered while you spoke.'
+    duration: 0
+  - id: DevReport
+    text: 'Dev: {0}'
+    duration: 2

@@ -47,6 +47,6 @@ public class RitualDevTool : MonoBehaviour
 
     private void Report(string message)
     {
-        hud.ShowMessage($"Dev: {message}", 2f);
+        hud.ShowMessage(HudMessageId.DevReport, message);
     }
 }

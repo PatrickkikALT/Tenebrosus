@@ -1,0 +1,22 @@
+public enum HudMessageId
+{
+    HuntStarted,
+    HuntEnded,
+    CircleEmpty,
+    WrongTarget,
+    RitualStarted,
+    RitualMistakesLeft,
+    RitualLastMistake,
+    RitualAborted,
+    GhostTornOut,
+    CircleNoRoom,
+    CircleDrawn,
+    WordsTooLate,
+    OfferingTooLate,
+    ForcedFailure,
+    OfferingWrongMoment,
+    OfferingWrongItem,
+    WordsFaltered,
+    VerseHollow,
+    DevReport
+}

@@ -1,8 +1,9 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-public class BackroomsGenerator : MonoBehaviour
+public class BackroomsGenerator : LoadingStep
 {
     private const int FloorSubmesh = 0;
     private const int CeilingSubmesh = 1;
@@ -24,6 +25,7 @@ public class BackroomsGenerator : MonoBehaviour
     [SerializeField] private int chunkCells = 6;
     [SerializeField] private int viewRadius = 2;
     [SerializeField] private int chunksPerFrame = 1;
+    [SerializeField] private int chunksPerLoadingFrame = 2;
     [SerializeField] [Range(0f, 1f)] private float wallChance = 0.35f;
     [SerializeField] [Range(0f, 1f)] private float pillarChance = 0.08f;
     [SerializeField] private float roomNoiseScale = 0.07f;
@@ -74,6 +76,7 @@ public class BackroomsGenerator : MonoBehaviour
     private System.Comparison<Vector2Int> _byDistance;
 
     public bool IsActive => _player != null;
+    public override string Label => "Inventing anti-gravity...";
 
     private void Awake()
     {
@@ -89,14 +92,15 @@ public class BackroomsGenerator : MonoBehaviour
         _propStaging = staging.transform;
     }
 
-    private System.Collections.IEnumerator Start()
+    public override IEnumerator Load()
     {
         CollectMissing(Vector2Int.zero);
-        foreach (Vector2Int coord in _missing.ToArray())
+        Vector2Int[] coords = _missing.ToArray();
+        for (int i = 0; i < coords.Length; i++)
         {
-            if (IsActive) yield break;
-            if (!_chunks.ContainsKey(coord)) BuildChunk(coord);
-            yield return null;
+            BuildChunk(coords[i]);
+            Progress = (i + 1f) / coords.Length;
+            if ((i + 1) % chunksPerLoadingFrame == 0) yield return null;
         }
     }
 

@@ -1,11 +1,11 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private string gameScene = "Prototype";
     [SerializeField] private CanvasGroup fade;
+    [SerializeField] private LoadingScreen loadingScreen;
     [SerializeField] private float fadeInDuration = 2.5f;
     [SerializeField] private float fadeOutDuration = 1.2f;
 
@@ -33,7 +33,7 @@ public class MainMenu : MonoBehaviour
     private IEnumerator LoadGame()
     {
         yield return Fade(fade.alpha, 1f, fadeOutDuration);
-        SceneManager.LoadScene(gameScene);
+        loadingScreen.Load(gameScene);
     }
 
     private IEnumerator Fade(float from, float to, float duration)

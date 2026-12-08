@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
 public class GhostController : MonoBehaviour
@@ -10,6 +12,9 @@ public class GhostController : MonoBehaviour
 
     [SerializeField] private Room[] rooms;
     [SerializeField] private Transform player;
+    [SerializeField] private Transform playerHead;
+    [SerializeField] private PlayerInteractor interactor;
+    [SerializeField] private NavMeshAgent agent;
     [SerializeField] private Renderer visual;
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Hud hud;
@@ -24,10 +29,10 @@ public class GhostController : MonoBehaviour
     [SerializeField] private float orbSpeed = 0.4f;
     [SerializeField] private float orbBob = 0.4f;
 
-    [Header("Wandering")] [SerializeField] private float hoverHeight = 1.2f;
+    [Header("Wandering")] [SerializeField] private float wanderSpeed = 0.6f;
 
-    [SerializeField] private float wanderSpeed = 0.6f;
     [SerializeField] private Vector2 wanderIntervalRange = new(3f, 8f);
+    [SerializeField] private float navSampleDistance = 2f;
 
     [Header("Activity")] [SerializeField] private Vector2 calmIntervalRange = new(35f, 70f);
 
@@ -53,7 +58,20 @@ public class GhostController : MonoBehaviour
     [SerializeField] private float huntDuration = 20f;
 
     [SerializeField] private float huntSpeed = 2.5f;
+    [SerializeField] private float searchSpeed = 1.5f;
     [SerializeField] private float catchDistance = 1f;
+
+    [Header("Sight")] [SerializeField] private float sightRange = 12f;
+
+    [SerializeField] [Range(0f, 360f)] private float sightAngle = 110f;
+    [SerializeField] private float senseRange = 1.5f;
+    [SerializeField] private LayerMask sightMask = ~0;
+
+    [Header("Searching")] [SerializeField] private HidingSpot[] hidingSpots;
+
+    [SerializeField] private float searchRadius = 6f;
+    [SerializeField] [Range(0f, 1f)] private float spotCheckChance = 0.5f;
+    [SerializeField] private float spotCheckDuration = 1.5f;
 
     [Header("Evidence")] [SerializeField] private float emfRange = 1.5f;
 
@@ -67,11 +85,15 @@ public class GhostController : MonoBehaviour
         { "...behind you...", "...leave...", "...here...", "...mine...", "...so cold...", "...get out..." };
 
     private readonly List<(Vector3 position, int level, float until)> _emfSources = new();
+    private readonly List<HidingSpot> _searchedSpots = new();
     private float _nextActivityTime;
     private float _nextHuntTime;
     private float _nextWanderTime;
 
-    private Vector3 _wanderTarget;
+    private Vector3 _lastKnownPosition;
+    private bool _sawPlayer;
+    private HidingSpot _checkingSpot;
+    private float _checkUntil;
     private bool _exorcising;
     private float _nextAmbientTime;
     private int _rage;
@@ -85,16 +107,20 @@ public class GhostController : MonoBehaviour
     public bool IsHunting { get; private set; }
     public bool IsBanished { get; private set; }
 
+    private bool Arrived =>
+        !agent.pathPending && (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance);
+
     private void Start()
     {
         Type = possibleTypes[Random.Range(0, possibleTypes.Length)];
-        Room[] candidates = Array.FindAll(rooms, room => room.Hauntables.Length > 0);
+        Room[] candidates = Array.FindAll(rooms, room => room.Hauntables.Length > 0 && room.CanHaunt);
         HauntedRoom = candidates[Random.Range(0, candidates.Length)];
         BoundObject = HauntedRoom.Hauntables[Random.Range(0, HauntedRoom.Hauntables.Length)];
         if (Type.Has(EvidenceType.UvPrints))
             BoundObject.ShowUvPrints();
-        transform.position = HauntedRoom.RandomPoint(hoverHeight);
-        _wanderTarget = transform.position;
+        TryGetRoomPoint(HauntedRoom, out Vector3 start);
+        agent.Warp(start);
+        agent.speed = wanderSpeed;
         visual.enabled = false;
         ScheduleActivity();
         ScheduleAmbient();
@@ -107,7 +133,7 @@ public class GhostController : MonoBehaviour
         UpdateTether();
         if (IsHunting)
         {
-            Chase();
+            HuntPlayer();
             return;
         }
 
@@ -116,6 +142,12 @@ public class GhostController : MonoBehaviour
         if (Time.time < _nextActivityTime) return;
         if (ShouldHunt())
             StartCoroutine(Hunt());
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard.f4Key.isPressed)
+        {
+            Debug.Log("Forcing hunt");
+            StartCoroutine(Hunt());
+        }
         else if (Type.OmenClip != null)
             StartCoroutine(OmenThenAct());
         else
@@ -190,6 +222,7 @@ public class GhostController : MonoBehaviour
         IsHunting = false;
         foreach (Room room in rooms)
             room.RestoreLights();
+        agent.enabled = false;
         transform.position = position;
         visual.enabled = true;
     }
@@ -210,13 +243,22 @@ public class GhostController : MonoBehaviour
 
     private void Wander()
     {
-        if (Time.time >= _nextWanderTime)
-        {
-            _wanderTarget = HauntedRoom.RandomPoint(hoverHeight);
-            _nextWanderTime = Time.time + Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
-        }
+        if (Time.time < _nextWanderTime) return;
+        _nextWanderTime = Time.time + Random.Range(wanderIntervalRange.x, wanderIntervalRange.y);
+        if (TryGetRoomPoint(HauntedRoom, out Vector3 point))
+            agent.SetDestination(point);
+    }
 
-        transform.position = Vector3.MoveTowards(transform.position, _wanderTarget, wanderSpeed * Time.deltaTime);
+    private bool TryGetRoomPoint(Room room, out Vector3 point)
+    {
+        return TrySamplePoint(room.RandomPoint(0f), out point);
+    }
+
+    private bool TrySamplePoint(Vector3 position, out Vector3 point)
+    {
+        bool found = NavMesh.SamplePosition(position, out NavMeshHit hit, navSampleDistance, NavMesh.AllAreas);
+        point = hit.position;
+        return found;
     }
 
     private void UpdateOrbs()
@@ -332,27 +374,145 @@ public class GhostController : MonoBehaviour
     {
         IsHunting = true;
         visual.enabled = true;
-        hud.ShowMessage("The lights go wild. It's hunting you. RUN!", 4f);
+        hud.ShowMessage(HudMessageId.HuntStarted);
         float duration = huntDuration * Type.HuntDurationMultiplier;
         foreach (Room room in rooms)
             StartCoroutine(Flicker(room, duration));
+        _lastKnownPosition = player.position;
+        _sawPlayer = false;
+        _checkingSpot = null;
+        _searchedSpots.Clear();
+        agent.speed = searchSpeed * Type.HuntSpeedMultiplier;
+        agent.SetDestination(_lastKnownPosition);
         yield return new WaitForSeconds(duration);
         visual.enabled = false;
         IsHunting = false;
         _nextHuntTime = Time.time + huntCooldown;
-        transform.position = HauntedRoom.RandomPoint(hoverHeight);
-        _wanderTarget = transform.position;
+        _nextWanderTime = 0f;
+        agent.speed = wanderSpeed;
+        if (TryGetRoomPoint(HauntedRoom, out Vector3 point))
+            agent.Warp(point);
         if (gameManager.IsPlaying)
-            hud.ShowMessage("The house falls silent again...");
+            hud.ShowMessage(HudMessageId.HuntEnded);
+    }
+
+    private void HuntPlayer()
+    {
+        bool sees = CanSeePlayer();
+        if (sees)
+            Chase();
+        else if (_sawPlayer && interactor.IsHidden)
+            BeginCheck(interactor.HidingSpot);
+        _sawPlayer = sees;
+
+        if (!interactor.IsHidden && FlatDistance(transform.position, player.position) <= catchDistance)
+        {
+            Catch("The ghost caught you.");
+            return;
+        }
+
+        if (sees) return;
+        if (_checkingSpot != null)
+            UpdateCheck();
+        else if (Arrived)
+            Search();
     }
 
     private void Chase()
     {
-        Vector3 target = player.position;
-        transform.position = Vector3.MoveTowards(transform.position, target,
-            huntSpeed * Type.HuntSpeedMultiplier * Time.deltaTime);
-        if (Vector3.Distance(transform.position, target) <= catchDistance)
-            gameManager.Lose("The ghost caught you.");
+        _lastKnownPosition = player.position;
+        _checkingSpot = null;
+        _searchedSpots.Clear();
+        agent.speed = huntSpeed * Type.HuntSpeedMultiplier;
+        agent.SetDestination(_lastKnownPosition);
+    }
+
+    private bool CanSeePlayer()
+    {
+        if (interactor.IsHidden) return false;
+        Vector3 eye = transform.position;
+        Vector3 toPlayer = playerHead.position - eye;
+        float distance = toPlayer.magnitude;
+        if (distance > sightRange) return false;
+        if (distance > senseRange && Vector3.Angle(transform.forward, toPlayer) > sightAngle * 0.5f) return false;
+        return !Physics.Raycast(eye, toPlayer / distance, out RaycastHit hit, distance, sightMask,
+                   QueryTriggerInteraction.Ignore) || hit.transform.IsChildOf(player);
+    }
+
+    private void Search()
+    {
+        agent.speed = searchSpeed * Type.HuntSpeedMultiplier;
+        HidingSpot spot = NearestUnsearchedSpot();
+        if (spot != null)
+        {
+            _searchedSpots.Add(spot);
+            if (Random.value < spotCheckChance)
+            {
+                BeginCheck(spot);
+                return;
+            }
+        }
+
+        Vector2 offset = Random.insideUnitCircle * searchRadius;
+        if (TrySamplePoint(_lastKnownPosition + new Vector3(offset.x, 0f, offset.y), out Vector3 point))
+            agent.SetDestination(point);
+    }
+
+    private HidingSpot NearestUnsearchedSpot()
+    {
+        HidingSpot nearest = null;
+        float nearestDistance = float.MaxValue;
+        foreach (HidingSpot spot in hidingSpots)
+        {
+            if (_searchedSpots.Contains(spot)) continue;
+            Vector3 position = spot.ExitPoint.position;
+            if (FlatDistance(position, _lastKnownPosition) > searchRadius) continue;
+            float distance = FlatDistance(position, transform.position);
+            if (distance >= nearestDistance) continue;
+            nearest = spot;
+            nearestDistance = distance;
+        }
+
+        return nearest;
+    }
+
+    private void BeginCheck(HidingSpot spot)
+    {
+        _checkingSpot = spot;
+        _checkUntil = 0f;
+        if (!_searchedSpots.Contains(spot))
+            _searchedSpots.Add(spot);
+        agent.SetDestination(spot.ExitPoint.position);
+    }
+
+    private void UpdateCheck()
+    {
+        if (_checkUntil == 0f)
+        {
+            if (Arrived)
+                _checkUntil = Time.time + spotCheckDuration;
+            return;
+        }
+
+        if (Time.time < _checkUntil) return;
+        if (interactor.HidingSpot == _checkingSpot)
+        {
+            Catch("The ghost found your hiding spot.");
+            return;
+        }
+
+        _checkingSpot = null;
+    }
+
+    private void Catch(string reason)
+    {
+        agent.isStopped = true;
+        gameManager.Lose(reason);
+    }
+
+    private static float FlatDistance(Vector3 a, Vector3 b)
+    {
+        return Vector2.Distance(new Vector2(a.x, a.z), new Vector2(b.x, b.z));
     }
 
     public void Banish()
@@ -361,6 +521,7 @@ public class GhostController : MonoBehaviour
         _exorcising = false;
         IsBanished = true;
         IsHunting = false;
+        agent.enabled = false;
         visual.enabled = false;
         foreach (Room room in rooms)
             room.RestoreLights();

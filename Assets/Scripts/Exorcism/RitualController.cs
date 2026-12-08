@@ -92,8 +92,8 @@ public class RitualController : MonoBehaviour
         if (voice.IsSpeaking) _lastSpeakingTime = Time.time;
         if (IsAwaiting && Time.time > _deadline)
             Fail(State == RitualState.AwaitingPhrase
-                ? "The words came too late."
-                : "The offering came too late.");
+                ? HudMessageId.WordsTooLate
+                : HudMessageId.OfferingTooLate);
         PublishIntensity();
     }
 
@@ -114,14 +114,13 @@ public class RitualController : MonoBehaviour
         if (IsActive || ghost.IsBanished || !gameManager.IsPlaying) return false;
         if (target == null || target.IsHeld || !Contains(target.transform.position))
         {
-            hud.ShowMessage("Nothing rests inside the circle. Bring the haunted object to it.", 3f);
+            hud.ShowMessage(HudMessageId.CircleEmpty);
             return false;
         }
 
         if (target != ghost.BoundObject)
         {
-            hud.ShowMessage(
-                $"You open the book over the {target.DisplayName}. Nothing answers... but something stirs.", 4f);
+            hud.ShowMessage(HudMessageId.WrongTarget, target.DisplayName);
             ghost.RitualBacklash(wrongTargetSanityLoss);
             return false;
         }
@@ -135,7 +134,7 @@ public class RitualController : MonoBehaviour
         voice.Language = ritualLanguage;
         State = RitualState.Preparing;
         ritualStarted.Invoke();
-        hud.ShowMessage("The circle ignites. Read the rite aloud.", 3f);
+        hud.ShowMessage(HudMessageId.RitualStarted);
         _sequence = StartCoroutine(Advance(0, preparationTime));
         return true;
     }
@@ -155,7 +154,7 @@ public class RitualController : MonoBehaviour
 
     public void ForceFailStep()
     {
-        if (IsAwaiting) Fail("Dev: forced failure.");
+        if (IsAwaiting) Fail(HudMessageId.ForcedFailure);
     }
 
     public void ForceBanishment()
@@ -172,13 +171,13 @@ public class RitualController : MonoBehaviour
         string itemName = RitualItemNames.Get(item);
         if (!SacrificeExpected(step))
         {
-            Fail($"The {itemName} was offered at the wrong moment.");
+            Fail(HudMessageId.OfferingWrongMoment, itemName);
             return SacrificeResult.Rejected;
         }
 
         if (item != step.Sacrifice)
         {
-            Fail($"The flames spit the {itemName} back out. The wrong offering.");
+            Fail(HudMessageId.OfferingWrongItem, itemName);
             return SacrificeResult.Rejected;
         }
 
@@ -244,7 +243,7 @@ public class RitualController : MonoBehaviour
         }
 
         if (final && tokens.Length >= _target.Length)
-            Fail("The words twist in your mouth. The rite falters.");
+            Fail(HudMessageId.WordsFaltered);
     }
 
     private void AcceptPhrase()
@@ -252,7 +251,7 @@ public class RitualController : MonoBehaviour
         RitualStep step = CurrentStep;
         if (step.RequiresSacrifice && step.Timing == SacrificeTiming.During && !_sacrificed)
         {
-            Fail("The verse rang hollow. Nothing was offered while you spoke.");
+            Fail(HudMessageId.VerseHollow);
             return;
         }
 
@@ -299,7 +298,7 @@ public class RitualController : MonoBehaviour
         _sequence = StartCoroutine(Advance(StepIndex + 1, stepPause));
     }
 
-    private void Fail(string message)
+    private void Fail(HudMessageId reason, params object[] args)
     {
         _failures++;
         stepFailed.Invoke();
@@ -311,8 +310,8 @@ public class RitualController : MonoBehaviour
         }
 
         int left = Ritual.MaxFailures - _failures;
-        hud.ShowMessage($"{message} The ghost lashes out! ({left} {(left == 1 ? "mistake" : "mistakes")} left)",
-            4f);
+        hud.ShowMessage(left == 1 ? HudMessageId.RitualLastMistake : HudMessageId.RitualMistakesLeft,
+            hud.Format(reason, args), left);
         State = RitualState.Failed;
         int next = Ritual.FailurePolicy == RitualFailurePolicy.RepeatStep
             ? StepIndex
@@ -325,7 +324,7 @@ public class RitualController : MonoBehaviour
     {
         State = RitualState.Aborted;
         aborted.Invoke();
-        hud.ShowMessage("The circle shatters! The ghost is enraged.", 4f);
+        hud.ShowMessage(HudMessageId.RitualAborted);
         ghost.Enrage(Ritual.AbortSanityLoss);
         _sequence = StartCoroutine(FinishAfter(abortDuration));
     }
@@ -347,7 +346,7 @@ public class RitualController : MonoBehaviour
         State = RitualState.Success;
         ghost.BeginBanishment(site.position + Vector3.up * ghostHeight);
         banishmentStarted.Invoke();
-        hud.ShowMessage($"Something is torn screaming from the {Target.DisplayName}!", 4f);
+        hud.ShowMessage(HudMessageId.GhostTornOut, Target.DisplayName);
         yield return new WaitForSeconds(banishmentDuration);
         banished.Invoke();
         yield return new WaitForSeconds(calmDuration);
@@ -420,13 +419,13 @@ public class RitualController : MonoBehaviour
         if (Physics.CheckBox(center, halfExtents, rotation, obstacleMask, QueryTriggerInteraction.Ignore))
         {
             site.gameObject.SetActive(wasDrawn);
-            hud.ShowMessage("There isn't enough room to draw the circle here.", 3f);
+            hud.ShowMessage(HudMessageId.CircleNoRoom);
             return false;
         }
 
         site.SetPositionAndRotation(point, rotation);
         site.gameObject.SetActive(true);
-        hud.ShowMessage("You trace the circle in chalk. Place the haunted object inside it.", 4f);
+        hud.ShowMessage(HudMessageId.CircleDrawn);
         return true;
     }
 }

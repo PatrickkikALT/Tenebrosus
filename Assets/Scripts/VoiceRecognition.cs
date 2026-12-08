@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -7,7 +8,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class VoiceRecognition : MonoBehaviour
+public class VoiceRecognition : LoadingStep
 {
     private const int WhisperSampleRate = 16000;
     private const int MicrophoneLoopSeconds = 2;
@@ -78,6 +79,7 @@ public class VoiceRecognition : MonoBehaviour
     }
 
     public bool IsReady => _whisper != null;
+    public override string Label => "Loading speech model";
     public bool IsSpeaking { get; private set; }
     public bool IsProcessing => _transcription != null || _pending.Count > 0;
     public float InputLevel { get; private set; }
@@ -90,6 +92,12 @@ public class VoiceRecognition : MonoBehaviour
     private void Awake()
     {
         LoadModel(Path.Combine(Application.streamingAssetsPath, modelFileName));
+    }
+
+    public override IEnumerator Load()
+    {
+        while (!IsReady) yield return null;
+        Progress = 1f;
     }
 
     private void Update()

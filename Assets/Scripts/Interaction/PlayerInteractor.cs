@@ -8,6 +8,8 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] private Transform hand;
     [SerializeField] private Transform offHand;
     [SerializeField] private Movement movement;
+    [SerializeField] private Rigidbody body;
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private RitualController ritual;
     [SerializeField] private int slotCount = 3;
     [SerializeField] private float range = 2.5f;
@@ -16,6 +18,7 @@ public class PlayerInteractor : MonoBehaviour
     [SerializeField] [Range(0f, 1f)] private float minPlaceNormalY = 0.7f;
     private bool _hasHit;
     private RaycastHit _hit;
+    private RigidbodyConstraints _constraints;
 
     private Carryable[] _slots;
 
@@ -25,6 +28,8 @@ public class PlayerInteractor : MonoBehaviour
     public string Prompt { get; private set; } = "";
     public ExorcismBook Book { get; private set; }
     public Transform CameraTransform => camera;
+    public HidingSpot HidingSpot { get; private set; }
+    public bool IsHidden => HidingSpot != null;
 
     private bool HasEmptySlot => Array.IndexOf(_slots, null) >= 0;
 
@@ -48,6 +53,24 @@ public class PlayerInteractor : MonoBehaviour
     public Carryable GetSlot(int index)
     {
         return _slots[index];
+    }
+
+    public void Hide(HidingSpot spot)
+    {
+        HidingSpot = spot;
+        movement.canMove = false;
+        _constraints = body.constraints;
+        body.linearVelocity = Vector3.zero;
+        body.constraints = RigidbodyConstraints.FreezeAll;
+        body.position = spot.HidePoint.position;
+    }
+
+    private void LeaveHidingSpot()
+    {
+        body.position = HidingSpot.ExitPoint.position;
+        body.constraints = _constraints;
+        movement.canMove = true;
+        HidingSpot = null;
     }
 
     public void OnUse(InputAction.CallbackContext ctx)
@@ -94,7 +117,14 @@ public class PlayerInteractor : MonoBehaviour
 
     public void OnInteract(InputAction.CallbackContext ctx)
     {
-        if (!ctx.performed || !movement.canMove || !_hasHit) return;
+        if (!ctx.performed) return;
+        if (IsHidden)
+        {
+            if (gameManager.IsPlaying) LeaveHidingSpot();
+            return;
+        }
+
+        if (!movement.canMove || !_hasHit) return;
         if (_hit.collider.TryGetComponent(out IInteractable interactable))
         {
             interactable.Interact(this);
@@ -167,6 +197,7 @@ public class PlayerInteractor : MonoBehaviour
 
     private string BuildPrompt()
     {
+        if (IsHidden) return $"[E] Leave {HidingSpot.DisplayName}";
         if (!_hasHit) return "";
         if (_hit.collider.TryGetComponent(out IInteractable interactable))
             return interactable.GetPrompt(this);

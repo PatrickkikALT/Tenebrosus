@@ -5,7 +5,8 @@ public class LightSwitch : MonoBehaviour, IInteractable
     [SerializeField] private Room room;
     [SerializeField] private Transform lever;
     [SerializeField] private float leverOffset = 0.2f;
-
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip switchClip;
 
     private void Update()
     {
@@ -22,5 +23,6 @@ public class LightSwitch : MonoBehaviour, IInteractable
     public void Interact(PlayerInteractor player)
     {
         room.ToggleLights();
+        audioSource.PlayOneShot(switchClip);
     }
 }

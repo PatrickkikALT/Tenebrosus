@@ -6,13 +6,20 @@ public class HidingSpot : MonoBehaviour, IInteractable
     [SerializeField] private Transform hidePoint;
     [SerializeField] private Transform exitPoint;
 
+    private string _prompt;
+
     public string DisplayName => displayName;
+
+    private void Awake()
+    {
+        _prompt = $"[E] Hide in {displayName}";
+    }
     public Transform HidePoint => hidePoint;
     public Transform ExitPoint => exitPoint;
 
     public string GetPrompt(PlayerInteractor player)
     {
-        return $"[E] Hide in {displayName}";
+        return _prompt;
     }
 
     public void Interact(PlayerInteractor player)

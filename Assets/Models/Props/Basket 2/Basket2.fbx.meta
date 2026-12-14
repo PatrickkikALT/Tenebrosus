@@ -3,7 +3,12 @@ guid: bea8ca5c676854c4c961783993b36575
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material, UnityEngine
+      assembly: UnityEngine.CoreModule
+      name: basket 2_Material
+    second: {fileID: 2100000, guid: 684ee90a8e244b30bd439b0507d4527e, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

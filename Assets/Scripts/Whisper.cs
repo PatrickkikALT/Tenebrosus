@@ -44,11 +44,15 @@ public class Whisper
     private readonly int _noTimestamps;
 
     private readonly ParallelOptions _options = new()
-        { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) };
+        { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount / 2 - 1) };
 
     private readonly float[] _sin = new float[FftLength];
     private readonly int _sot;
     private readonly Dictionary<string, float[]> _tensors = new();
+    private readonly Dictionary<(string, string), float[]> _tensorCache = new();
+    private readonly string[] _encoderPrefixes;
+    private readonly string[] _decoderPrefixes;
+    private readonly string[] _crossPrefixes;
     private readonly int _transcribe;
     private readonly List<byte[]> _vocab = new();
 
@@ -134,6 +138,16 @@ public class Whisper
 
         _crossKeys = new float[TextLayers][];
         _crossValues = new float[TextLayers][];
+        _encoderPrefixes = new string[AudioLayers];
+        for (int layer = 0; layer < AudioLayers; layer++)
+            _encoderPrefixes[layer] = $"encoder.blocks.{layer}.";
+        _decoderPrefixes = new string[TextLayers];
+        _crossPrefixes = new string[TextLayers];
+        for (int layer = 0; layer < TextLayers; layer++)
+        {
+            _decoderPrefixes[layer] = $"decoder.blocks.{layer}.";
+            _crossPrefixes[layer] = $"decoder.blocks.{layer}.cross_attn.";
+        }
     }
 
     private int VocabSize { get; }
@@ -402,20 +416,20 @@ public class Whisper
         for (int layer = 0; layer < AudioLayers; layer++)
         {
             token.ThrowIfCancellationRequested();
-            string prefix = $"encoder.blocks.{layer}.";
+            string prefix = _encoderPrefixes[layer];
             float[] norm = Ensure(ref _norm, rows * state);
-            LayerNorm(x, rows, state, Tensor(prefix + "attn_ln.weight"), Tensor(prefix + "attn_ln.bias"), norm);
+            LayerNorm(x, rows, state, Tensor(prefix, "attn_ln.weight"), Tensor(prefix, "attn_ln.bias"), norm);
             float[] q = Ensure(ref _q, rows * state);
             float[] k = Ensure(ref _k, rows * state);
             float[] v = Ensure(ref _v, rows * state);
-            Linear(norm, rows, state, Tensor(prefix + "attn.query.weight"), Tensor(prefix + "attn.query.bias"),
+            Linear(norm, rows, state, Tensor(prefix, "attn.query.weight"), Tensor(prefix, "attn.query.bias"),
                 state, q);
-            Linear(norm, rows, state, Tensor(prefix + "attn.key.weight"), null, state, k);
-            Linear(norm, rows, state, Tensor(prefix + "attn.value.weight"), Tensor(prefix + "attn.value.bias"),
+            Linear(norm, rows, state, Tensor(prefix, "attn.key.weight"), null, state, k);
+            Linear(norm, rows, state, Tensor(prefix, "attn.value.weight"), Tensor(prefix, "attn.value.bias"),
                 state, v);
             float[] attention = Ensure(ref _attention, rows * state);
             Attention(q, rows, k, v, rows, state, AudioHeads, false, 0, attention);
-            Residual(x, rows, state, attention, prefix + "attn.out");
+            Residual(x, rows, state, attention, prefix, "attn.out.weight", "attn.out.bias");
             FeedForward(x, rows, state, prefix);
         }
 
@@ -428,11 +442,11 @@ public class Whisper
         int state = TextState;
         for (int layer = 0; layer < TextLayers; layer++)
         {
-            string prefix = $"decoder.blocks.{layer}.cross_attn.";
+            string prefix = _crossPrefixes[layer];
             float[] keys = Ensure(ref _crossKeys[layer], rows * state);
             float[] values = Ensure(ref _crossValues[layer], rows * state);
-            Linear(encoded, rows, state, Tensor(prefix + "key.weight"), null, state, keys);
-            Linear(encoded, rows, state, Tensor(prefix + "value.weight"), Tensor(prefix + "value.bias"), state,
+            Linear(encoded, rows, state, Tensor(prefix, "key.weight"), null, state, keys);
+            Linear(encoded, rows, state, Tensor(prefix, "value.weight"), Tensor(prefix, "value.bias"), state,
                 values);
         }
 
@@ -455,33 +469,33 @@ public class Whisper
 
         for (int layer = 0; layer < TextLayers; layer++)
         {
-            string prefix = $"decoder.blocks.{layer}.";
+            string prefix = _decoderPrefixes[layer];
             float[] norm = Ensure(ref _norm, count * state);
             float[] q = Ensure(ref _q, count * state);
             float[] k = Ensure(ref _k, count * state);
             float[] v = Ensure(ref _v, count * state);
             float[] attention = Ensure(ref _attention, count * state);
 
-            LayerNorm(x, count, state, Tensor(prefix + "attn_ln.weight"), Tensor(prefix + "attn_ln.bias"), norm);
-            Linear(norm, count, state, Tensor(prefix + "attn.query.weight"), Tensor(prefix + "attn.query.bias"),
+            LayerNorm(x, count, state, Tensor(prefix, "attn_ln.weight"), Tensor(prefix, "attn_ln.bias"), norm);
+            Linear(norm, count, state, Tensor(prefix, "attn.query.weight"), Tensor(prefix, "attn.query.bias"),
                 state, q);
-            Linear(norm, count, state, Tensor(prefix + "attn.key.weight"), null, state, k);
-            Linear(norm, count, state, Tensor(prefix + "attn.value.weight"), Tensor(prefix + "attn.value.bias"),
+            Linear(norm, count, state, Tensor(prefix, "attn.key.weight"), null, state, k);
+            Linear(norm, count, state, Tensor(prefix, "attn.value.weight"), Tensor(prefix, "attn.value.bias"),
                 state, v);
             Array.Copy(k, 0, _cacheKeys[slot][layer], start * state, count * state);
             Array.Copy(v, 0, _cacheValues[slot][layer], start * state, count * state);
             Attention(q, count, _cacheKeys[slot][layer], _cacheValues[slot][layer], start + count, state, TextHeads,
                 true, start,
                 attention);
-            Residual(x, count, state, attention, prefix + "attn.out");
+            Residual(x, count, state, attention, prefix, "attn.out.weight", "attn.out.bias");
 
-            LayerNorm(x, count, state, Tensor(prefix + "cross_attn_ln.weight"),
-                Tensor(prefix + "cross_attn_ln.bias"), norm);
-            Linear(norm, count, state, Tensor(prefix + "cross_attn.query.weight"),
-                Tensor(prefix + "cross_attn.query.bias"), state, q);
+            LayerNorm(x, count, state, Tensor(prefix, "cross_attn_ln.weight"),
+                Tensor(prefix, "cross_attn_ln.bias"), norm);
+            Linear(norm, count, state, Tensor(prefix, "cross_attn.query.weight"),
+                Tensor(prefix, "cross_attn.query.bias"), state, q);
             Attention(q, count, _crossKeys[layer], _crossValues[layer], _encodedRows, state, TextHeads, false, 0,
                 attention);
-            Residual(x, count, state, attention, prefix + "cross_attn.out");
+            Residual(x, count, state, attention, prefix, "cross_attn.out.weight", "cross_attn.out.bias");
 
             FeedForward(x, count, state, prefix);
         }
@@ -494,10 +508,10 @@ public class Whisper
                 Math.Min(VocabSize, (block + 1) * VocabBlock), logits));
     }
 
-    private void Residual(float[] x, int rows, int size, float[] input, string name)
+    private void Residual(float[] x, int rows, int size, float[] input, string prefix, string weight, string bias)
     {
         float[] projection = Ensure(ref _projection, rows * size);
-        Linear(input, rows, size, Tensor(name + ".weight"), Tensor(name + ".bias"), size, projection);
+        Linear(input, rows, size, Tensor(prefix, weight), Tensor(prefix, bias), size, projection);
         for (int i = 0; i < rows * size; i++)
             x[i] += projection[i];
     }
@@ -505,14 +519,14 @@ public class Whisper
     private void FeedForward(float[] x, int rows, int size, string prefix)
     {
         float[] norm = Ensure(ref _norm, rows * size);
-        LayerNorm(x, rows, size, Tensor(prefix + "mlp_ln.weight"), Tensor(prefix + "mlp_ln.bias"), norm);
-        float[] bias = Tensor(prefix + "mlp.0.bias");
+        LayerNorm(x, rows, size, Tensor(prefix, "mlp_ln.weight"), Tensor(prefix, "mlp_ln.bias"), norm);
+        float[] bias = Tensor(prefix, "mlp.0.bias");
         int hiddenSize = bias.Length;
         float[] hidden = Ensure(ref _hidden, rows * hiddenSize);
-        Linear(norm, rows, size, Tensor(prefix + "mlp.0.weight"), bias, hiddenSize, hidden);
+        Linear(norm, rows, size, Tensor(prefix, "mlp.0.weight"), bias, hiddenSize, hidden);
         Gelu(hidden, rows, hiddenSize);
         float[] projection = Ensure(ref _projection, rows * size);
-        Linear(hidden, rows, hiddenSize, Tensor(prefix + "mlp.2.weight"), Tensor(prefix + "mlp.2.bias"), size,
+        Linear(hidden, rows, hiddenSize, Tensor(prefix, "mlp.2.weight"), Tensor(prefix, "mlp.2.bias"), size,
             projection);
         for (int i = 0; i < rows * size; i++)
             x[i] += projection[i];
@@ -571,6 +585,14 @@ public class Whisper
     private float[] Tensor(string name)
     {
         return _tensors[name];
+    }
+
+    private float[] Tensor(string prefix, string suffix)
+    {
+        if (_tensorCache.TryGetValue((prefix, suffix), out float[] tensor)) return tensor;
+        tensor = _tensors[prefix + suffix];
+        _tensorCache[(prefix, suffix)] = tensor;
+        return tensor;
     }
 
     private static void LayerNorm(float[] input, int rows, int size, float[] weight, float[] bias, float[] output)

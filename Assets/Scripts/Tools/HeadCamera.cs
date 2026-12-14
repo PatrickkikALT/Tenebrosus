@@ -13,6 +13,7 @@ public class HeadCamera : Carryable, IInteractable
 
     private float _activeUntil;
     private float _readyAt;
+    private string _prompt;
 
     public bool IsWorn { get; private set; }
     public bool NightVisionActive => Time.time < _activeUntil;
@@ -27,6 +28,11 @@ public class HeadCamera : Carryable, IInteractable
         }
     }
 
+    private void Awake()
+    {
+        _prompt = $"[E] Wear {DisplayName}";
+    }
+
     private void Update()
     {
         bool active = NightVisionActive;
@@ -36,7 +42,7 @@ public class HeadCamera : Carryable, IInteractable
 
     public string GetPrompt(PlayerInteractor player)
     {
-        return $"[E] Wear {DisplayName}";
+        return _prompt;
     }
 
     public void Interact(PlayerInteractor player)

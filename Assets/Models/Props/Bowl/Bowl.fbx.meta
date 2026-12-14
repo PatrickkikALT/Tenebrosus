@@ -3,7 +3,12 @@ guid: 74144554b17511340bf16bb7f56211a6
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material, UnityEngine
+      assembly: UnityEngine.CoreModule
+      name: bowl_Material
+    second: {fileID: 2100000, guid: 1c3aaadc5e824c66a4b135ad94c42472, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

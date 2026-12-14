@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,7 @@ public class MenuBook : MonoBehaviour
     private const string FullscreenLink = "fullscreen";
     private const string Lower = "-";
     private const string Raise = "+";
+    private const string FixedLineHeight = "<line-height=100%>";
 
     [SerializeField] private MainMenu menu;
     [SerializeField] private Camera viewCamera;
@@ -38,6 +40,10 @@ public class MenuBook : MonoBehaviour
     [SerializeField] [TextArea(4, 12)] private string credits;
     [SerializeField] private Color entryColor = new(0.16f, 0.08f, 0.03f);
     [SerializeField] private Color hoverColor = new(0.55f, 0.06f, 0.04f);
+    [SerializeField] private string arrow = "\u2190";
+    [SerializeField] private float arrowWidth = 1f;
+    [SerializeField] private float arrowGap = 0.3f;
+    [SerializeField] private float arrowHeight = -0.1f;
 
     [Header("Settings")] [SerializeField] private Vector2 sensitivityRange = new(0.25f, 3f);
     [SerializeField] private float sensitivityStep = 0.25f;
@@ -210,7 +216,7 @@ public class MenuBook : MonoBehaviour
         {
             page.Title.text = title;
             page.Flavor.text = flavor;
-            page.Verses.text = Link(PlayLink, "I.  <i>Play</i>") + "\n\n" +
+            page.Verses.text = FixedLineHeight + Link(PlayLink, "I.  <i>Play</i>") + "\n\n" +
                                Link(SettingsLink, "II.  <i>Settings</i>") + "\n\n" +
                                Link(QuitLink, "III.  <i>Quit</i>");
             return;
@@ -218,7 +224,7 @@ public class MenuBook : MonoBehaviour
 
         page.Title.text = "Settings";
         page.Flavor.text = "";
-        page.Verses.text = Row("Mouse sensitivity", Stepper(SensitivityLink, $"{GameSettings.MouseSensitivity:0.00}x")) +
+        page.Verses.text = FixedLineHeight + Row("Mouse sensitivity", Stepper(SensitivityLink, $"{GameSettings.MouseSensitivity:0.00}x")) +
                            Row("Volume", Stepper(VolumeLink, $"{Mathf.RoundToInt(GameSettings.Volume * 100f)}%"));
     }
 
@@ -231,7 +237,7 @@ public class MenuBook : MonoBehaviour
             return;
         }
 
-        page.Verses.text = Row("Push to talk", Link(PushToTalkLink, OnOff(GameSettings.PushToTalk))) +
+        page.Verses.text = FixedLineHeight + Row("Push to talk", Link(PushToTalkLink, OnOff(GameSettings.PushToTalk))) +
                            Row("Microphone", Link(MicrophoneLink, MicrophoneName())) +
                            Row("Fullscreen", Link(FullscreenLink, OnOff(GameSettings.Fullscreen))) +
                            Link(BackLink, "<i>Back</i>");
@@ -255,8 +261,19 @@ public class MenuBook : MonoBehaviour
 
     private string Link(string id, string text)
     {
-        string color = ColorUtility.ToHtmlStringRGB(id == _hovered ? hoverColor : entryColor);
-        return $"<link=\"{id}\"><color=#{color}>{text}</color></link>";
+        bool hovered = id == _hovered;
+        string color = ColorUtility.ToHtmlStringRGB(hovered ? hoverColor : entryColor);
+        string link = $"<link=\"{id}\"><color=#{color}>{text}</color></link>";
+        return hovered ? link + Arrow(color) : link;
+    }
+
+    private string Arrow(string color)
+    {
+        string offset = (arrowWidth + arrowGap).ToString(CultureInfo.InvariantCulture);
+        string width = arrowWidth.ToString(CultureInfo.InvariantCulture);
+        string gap = arrowGap.ToString(CultureInfo.InvariantCulture);
+        string height = arrowHeight.ToString(CultureInfo.InvariantCulture);
+        return $"<space={gap}em><color=#{color}><voffset={height}em><mspace={width}em>{arrow}</mspace></voffset></color><space=-{offset}em>";
     }
 
     private enum Spread

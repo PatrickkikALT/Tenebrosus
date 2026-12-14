@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75fc741ee5d546cc85e48eecf593441e, type: 3}
+  m_Name: Grass
+  m_EditorClassIdentifier: Assembly-CSharp::FootstepSurface
+  materials:
+  - {fileID: 2100000, guid: 7255a01a32992322f801c58ecbb7e4c9, type: 2}
+  clips:
+  - {fileID: 8300000, guid: 16eef4b6cf624cdb8bab086446e4dc6c, type: 3}
+  - {fileID: 8300000, guid: a5ca829ef4eb4b87b4c1b3453938e67e, type: 3}
+  - {fileID: 8300000, guid: ad6a3330949749dea4b2f38bf9c453f1, type: 3}
+  - {fileID: 8300000, guid: 40f4b9bed3a14251b5d47f7c5fe18de9, type: 3}
+  - {fileID: 8300000, guid: e55ffcf69e9d4a7e8fbe6473a7e4d193, type: 3}
+  - {fileID: 8300000, guid: 8a6b08a6361b4ca29fd802ab88a5a8aa, type: 3}
+  volume: 0.9
+  pitchRange: {x: 0.9, y: 1.1}

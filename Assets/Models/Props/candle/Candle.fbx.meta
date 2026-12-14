@@ -3,7 +3,12 @@ guid: db0643d5ebe8a8d48b017aaaa6d503b5
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material, UnityEngine
+      assembly: UnityEngine.CoreModule
+      name: candle_Material
+    second: {fileID: 2100000, guid: 513a37f0f2f0467ab6df270510197c76, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -15,7 +15,6 @@ public class DisappearingShadowFreddy : MonoBehaviour
     [SerializeField] private float scareDistance = 0.5f;
 
     [Header("Backrooms")]
-    [SerializeField] private BackroomsGenerator backrooms;
     [SerializeField] private float stalkStartDistance = 12f;
     [SerializeField] private float stalkMinDistance = 2.5f;
     [SerializeField] private float stalkStep = 2.5f;
@@ -136,8 +135,6 @@ public class DisappearingShadowFreddy : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitUntil(() => IsSeen() || backrooms.IsActive);
-            if (backrooms.IsActive) yield break;
             yield return new WaitForSeconds(reactionDelay);
             yield return Jumpscare();
             transform.SetPositionAndRotation(_homePosition, _homeRotation);

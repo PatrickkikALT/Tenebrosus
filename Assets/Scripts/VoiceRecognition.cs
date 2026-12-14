@@ -108,14 +108,15 @@ public class VoiceRecognition : LoadingStep
 
     private void OnEnable()
     {
-        if (Microphone.devices.Length == 0)
+        string[] devices = Microphone.devices;
+        if (devices.Length == 0)
         {
             Debug.LogWarning("VoiceRecognition: no microphone found.");
             return;
         }
 
         string saved = GameSettings.MicrophoneDevice;
-        _device = System.Array.IndexOf(Microphone.devices, saved) >= 0 ? saved : Microphone.devices[0];
+        _device = System.Array.IndexOf(devices, saved) >= 0 ? saved : devices[0];
         Microphone.GetDeviceCaps(_device, out int minFrequency, out int maxFrequency);
         int frequency = maxFrequency == 0
             ? WhisperSampleRate
@@ -124,6 +125,8 @@ public class VoiceRecognition : LoadingStep
         _sampleRate = _clip.frequency;
         _hopLength = _sampleRate / 100;
         _hopBuffer = new float[_hopLength];
+        _utterance.Capacity = Mathf.Max(_utterance.Capacity, Mathf.CeilToInt(maximumDuration * _sampleRate) + _hopLength);
+        _preRoll.Capacity = Mathf.Max(_preRoll.Capacity, (preRollHops + 1) * _hopLength);
         _readPosition = 0;
         _noiseFloor = minimumNoiseFloor;
         _loudHops = 0;

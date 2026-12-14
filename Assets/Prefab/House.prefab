@@ -14,7 +14,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6774743833401740706
 Transform:
@@ -251,6 +251,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -272,6 +276,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -375,6 +383,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge Wall Invert
       objectReference: {fileID: 0}
+    - target: {fileID: 4272467986346713945, guid: 19f91de4a2949d847b0ecdc296d873e0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -436,6 +448,10 @@ PrefabInstance:
     - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
       propertyPath: m_Name
       value: Wall T Piece (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -499,6 +515,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -560,6 +580,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (43)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -623,6 +647,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -644,6 +672,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -747,6 +779,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -768,6 +804,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -871,6 +911,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -933,6 +977,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -954,6 +1002,10 @@ PrefabInstance:
     - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_Name
       value: Roof Edge Wall (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6473788614021956653, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1016,6 +1068,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1119,6 +1175,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1180,6 +1240,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (34)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1243,6 +1307,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (38)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1305,6 +1373,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1326,6 +1398,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1385,6 +1461,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6774743833401740706}
     m_Modifications:
+    - target: {fileID: 4108628074157756139, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5821113659691051948, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7466576412608615842, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1428,6 +1512,10 @@ PrefabInstance:
     - target: {fileID: 7842256912239857432, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
       propertyPath: m_Name
       value: Front Door
+      objectReference: {fileID: 0}
+    - target: {fileID: 7842256912239857432, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7951339309381836090, guid: 2551d86a57fd7aa40ac7929e36e3d754, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1499,6 +1587,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1520,6 +1612,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1583,6 +1679,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge Corner (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8
@@ -1644,6 +1744,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1747,6 +1851,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Single Window (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1742551480562640602, guid: 88cefd96648f9524c9c4abf8f6fa15f5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1768,6 +1876,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1830,6 +1942,10 @@ PrefabInstance:
     - target: {fileID: 7203749221515186965, guid: af9037bb7bfcdc34e9bf6557c76c241e, type: 3}
       propertyPath: m_Name
       value: FF StairCase Straight Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7203749221515186965, guid: af9037bb7bfcdc34e9bf6557c76c241e, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7544385978850904495, guid: af9037bb7bfcdc34e9bf6557c76c241e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1933,6 +2049,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1954,6 +2074,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2016,6 +2140,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2119,6 +2247,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2180,6 +2312,10 @@ PrefabInstance:
     - target: {fileID: 667206756795192772, guid: 86531ee64523dc548be9ccfc12e5f158, type: 3}
       propertyPath: m_Name
       value: Custom T Piece Inverted (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 667206756795192772, guid: 86531ee64523dc548be9ccfc12e5f158, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2243,6 +2379,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2264,6 +2404,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2367,6 +2511,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2429,6 +2577,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (36)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2450,6 +2602,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2553,6 +2709,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (35)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2615,6 +2775,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2636,6 +2800,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2739,6 +2907,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2801,6 +2973,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2822,6 +2998,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2925,6 +3105,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (49)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2986,6 +3170,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3049,6 +3237,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (22)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3110,6 +3302,10 @@ PrefabInstance:
     - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
       propertyPath: m_Name
       value: Door Indoors (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3173,6 +3369,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Double Window (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 2012662871965786075, guid: da0a2a90042697c4491e9ede958da5f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3234,6 +3434,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3297,6 +3501,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3318,6 +3526,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3421,6 +3633,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3483,6 +3699,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3504,6 +3724,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3607,6 +3831,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3669,6 +3897,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3690,6 +3922,10 @@ PrefabInstance:
     - target: {fileID: 7307801237013428837, guid: 1f5ee5fc54943144480f52092c31f8f2, type: 3}
       propertyPath: m_Name
       value: SF StairCase Straight Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 7307801237013428837, guid: 1f5ee5fc54943144480f52092c31f8f2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7935718770480783583, guid: 1f5ee5fc54943144480f52092c31f8f2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3793,6 +4029,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (42)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3854,6 +4094,10 @@ PrefabInstance:
     - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
       propertyPath: m_Name
       value: Roof Corner (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3917,6 +4161,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3979,6 +4227,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (53)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4000,6 +4252,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (19)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4103,6 +4359,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Single Window (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 1742551480562640602, guid: 88cefd96648f9524c9c4abf8f6fa15f5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4124,6 +4384,10 @@ PrefabInstance:
     - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_Name
       value: Roof Corner Wall Invert (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1846288536095475848, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4227,6 +4491,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4248,6 +4516,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4351,6 +4623,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4412,6 +4688,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4475,6 +4755,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FF StairCase T Piece
       objectReference: {fileID: 0}
+    - target: {fileID: 937119911888335508, guid: 65866a72be7978648bee3ed0b3d2445d, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4537,6 +4821,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4558,6 +4846,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4661,6 +4953,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (39)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4722,6 +5018,10 @@ PrefabInstance:
     - target: {fileID: 4272467986346713945, guid: 19f91de4a2949d847b0ecdc296d873e0, type: 3}
       propertyPath: m_Name
       value: Roof Edge Wall Invert (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4272467986346713945, guid: 19f91de4a2949d847b0ecdc296d873e0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4785,6 +5085,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (46)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4806,6 +5110,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (14)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4909,6 +5217,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Wall T Piece (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4930,6 +5242,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4992,6 +5308,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5095,6 +5415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5156,6 +5480,10 @@ PrefabInstance:
     - target: {fileID: 2012662871965786075, guid: da0a2a90042697c4491e9ede958da5f7, type: 3}
       propertyPath: m_Name
       value: Double Window
+      objectReference: {fileID: 0}
+    - target: {fileID: 2012662871965786075, guid: da0a2a90042697c4491e9ede958da5f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5219,6 +5547,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (50)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5280,6 +5612,10 @@ PrefabInstance:
     - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
       propertyPath: m_Name
       value: Door Indoors (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5343,6 +5679,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SF StairCase Straight Wall Corner
       objectReference: {fileID: 0}
+    - target: {fileID: 3142156486508474811, guid: bb049b755c2e13245a90afb32c4b7651, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5404,6 +5744,10 @@ PrefabInstance:
     - target: {fileID: 1742551480562640602, guid: 88cefd96648f9524c9c4abf8f6fa15f5, type: 3}
       propertyPath: m_Name
       value: Single Window (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1742551480562640602, guid: 88cefd96648f9524c9c4abf8f6fa15f5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5467,6 +5811,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (48)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5529,6 +5877,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (19)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5550,6 +5902,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (13)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5612,6 +5968,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5715,6 +6075,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (16)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5776,6 +6140,10 @@ PrefabInstance:
     - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
       propertyPath: m_Name
       value: Wall T Piece (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4295439451831018855, guid: 47df6a3a19acccc4b8076f419b9ba63a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5839,6 +6207,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner Wall
       objectReference: {fileID: 0}
+    - target: {fileID: 3293431026404411982, guid: b0839ff72fb12da4589f16178529b36b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5901,6 +6273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5922,6 +6298,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5984,6 +6364,10 @@ PrefabInstance:
     - target: {fileID: 2795373448495009481, guid: 6fded4087a6d3a84da0df161ba570818, type: 3}
       propertyPath: m_Name
       value: Wall T Piece Indoors
+      objectReference: {fileID: 0}
+    - target: {fileID: 2795373448495009481, guid: 6fded4087a6d3a84da0df161ba570818, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 3278895388893566067, guid: 6fded4087a6d3a84da0df161ba570818, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6087,6 +6471,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Double Window (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 2012662871965786075, guid: da0a2a90042697c4491e9ede958da5f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6108,6 +6496,10 @@ PrefabInstance:
     - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_Name
       value: Roof Edge Corner
+      objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6171,6 +6563,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge Corner (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8
@@ -6233,6 +6629,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge Corner (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4943236748259288423, guid: 89767fa07465c2341857cb56d862c829, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5751720204389760989, guid: 89767fa07465c2341857cb56d862c829, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10
@@ -6294,6 +6694,10 @@ PrefabInstance:
     - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_Name
       value: Roof Corner Wall Invert
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1846288536095475848, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6397,6 +6801,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6418,6 +6826,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6521,6 +6933,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (21)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6542,6 +6958,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6645,6 +7065,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6707,6 +7131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (40)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6728,6 +7156,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6790,6 +7222,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6893,6 +7329,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Wall (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 6483873753095947084, guid: f71dbc13bed9a0c4bb3b692352331143, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6954,6 +7394,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (45)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7017,6 +7461,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (41)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7079,6 +7527,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (44)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7100,6 +7552,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (18)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7203,6 +7659,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7264,6 +7724,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (51)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7327,6 +7791,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7389,6 +7857,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7410,6 +7882,10 @@ PrefabInstance:
     - target: {fileID: 8490981975448289006, guid: 9473bfd8f0ae20542a5cf36cbc9802e5, type: 3}
       propertyPath: m_Name
       value: Wall Plus Piece Indoors (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8490981975448289006, guid: 9473bfd8f0ae20542a5cf36cbc9802e5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 9123685579666924628, guid: 9473bfd8f0ae20542a5cf36cbc9802e5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7513,6 +7989,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7575,6 +8055,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7596,6 +8080,10 @@ PrefabInstance:
     - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_Name
       value: Roof Edge Wall (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6473788614021956653, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7699,6 +8187,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7760,6 +8252,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7823,6 +8319,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (17)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7885,6 +8385,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Double Window (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 2012662871965786075, guid: da0a2a90042697c4491e9ede958da5f7, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7906,6 +8410,10 @@ PrefabInstance:
     - target: {fileID: 4949027919239333666, guid: 2d85ebf232f04ce48ae9dddb7ea49cac, type: 3}
       propertyPath: m_Name
       value: Custom T Piece (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4949027919239333666, guid: 2d85ebf232f04ce48ae9dddb7ea49cac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5757194647842594200, guid: 2d85ebf232f04ce48ae9dddb7ea49cac, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7968,6 +8476,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8071,6 +8583,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8133,6 +8649,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Wall
       objectReference: {fileID: 0}
+    - target: {fileID: 6483873753095947084, guid: f71dbc13bed9a0c4bb3b692352331143, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8154,6 +8674,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8257,6 +8781,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Wall (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 6483873753095947084, guid: f71dbc13bed9a0c4bb3b692352331143, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8278,6 +8806,10 @@ PrefabInstance:
     - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_Name
       value: Roof Corner Wall Invert (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1356855659842802226, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1846288536095475848, guid: 5ce251170863a134dadf4ea7f5e1dd18, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8381,6 +8913,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8402,6 +8938,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (17)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8464,6 +9004,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8567,6 +9111,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8628,6 +9176,10 @@ PrefabInstance:
     - target: {fileID: 3293431026404411982, guid: b0839ff72fb12da4589f16178529b36b, type: 3}
       propertyPath: m_Name
       value: Roof Corner Wall (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3293431026404411982, guid: b0839ff72fb12da4589f16178529b36b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8691,6 +9243,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Door Indoors (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 6402969238145532239, guid: 1ae3ba9c524462747be8850420142acf, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8752,6 +9308,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8815,6 +9375,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8836,6 +9400,10 @@ PrefabInstance:
     - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_Name
       value: Roof Edge Wall
+      objectReference: {fileID: 0}
+    - target: {fileID: 5952726117706047127, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6473788614021956653, guid: d789a5cd721a9684fbcc423f9852afca, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8898,6 +9466,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9001,6 +9573,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9022,6 +9598,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9125,6 +9705,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner Wall (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3293431026404411982, guid: b0839ff72fb12da4589f16178529b36b, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9146,6 +9730,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9249,6 +9837,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge Wall Invert (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4272467986346713945, guid: 19f91de4a2949d847b0ecdc296d873e0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9270,6 +9862,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9373,6 +9969,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9434,6 +10034,10 @@ PrefabInstance:
     - target: {fileID: 7918456895721147422, guid: 4996e377339caf848840ef0e5b809b13, type: 3}
       propertyPath: m_Name
       value: Corner Wall Indoors
+      objectReference: {fileID: 0}
+    - target: {fileID: 7918456895721147422, guid: 4996e377339caf848840ef0e5b809b13, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9497,6 +10101,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Corner
       objectReference: {fileID: 0}
+    - target: {fileID: 7772318244762441576, guid: 70e335d17c4d23d43895b081924a6e42, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9518,6 +10126,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9581,6 +10193,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6
@@ -9642,6 +10258,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9745,6 +10365,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9806,6 +10430,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9869,6 +10497,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FF StairCase Straight Wall Corner
       objectReference: {fileID: 0}
+    - target: {fileID: 5319597713644627267, guid: dfa9223dc77039c4bac87622e229e0d5, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9930,6 +10562,10 @@ PrefabInstance:
     - target: {fileID: 3170824186246811001, guid: 5de1cb906fcc24b47adf6befebf7d54f, type: 3}
       propertyPath: m_Name
       value: SF StairCase T Piece
+      objectReference: {fileID: 0}
+    - target: {fileID: 3170824186246811001, guid: 5de1cb906fcc24b47adf6befebf7d54f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9993,6 +10629,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10055,6 +10695,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Custom T Piece Inverted (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 667206756795192772, guid: 86531ee64523dc548be9ccfc12e5f158, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10076,6 +10720,10 @@ PrefabInstance:
     - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_Name
       value: Straight Wall (24)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6059718729455152518, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6869012770936125244, guid: 3b7cf9d781a687e48b041f60dc025be2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10179,6 +10827,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Floor Ceiling Indoors (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10200,6 +10852,10 @@ PrefabInstance:
     - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_Name
       value: Roof (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5159642081722302969, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 5535323676582828867, guid: 4a3d2fb341869b549bd7132231e260b1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10303,6 +10959,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Straight Wall Indoors (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 5604474980339689423, guid: 1ea80a5e269f19a4c972766b1ce6f31f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10364,6 +11024,10 @@ PrefabInstance:
     - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
       propertyPath: m_Name
       value: Floor Ceiling Indoors (47)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6543264319018527697, guid: 591eabd94a1f8e747847a3451a018c9a, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10427,6 +11091,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Roof Edge (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10448,6 +11116,10 @@ PrefabInstance:
     - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_Name
       value: Corner Wall (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648859770240800410, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 2137588683351706656, guid: 231cdb3e3587e9d40b3242bc6bc5c44f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10551,6 +11223,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Staircase
       objectReference: {fileID: 0}
+    - target: {fileID: 623663694677541327, guid: 59c87875b28f9e9479ecf167d5f303e0, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10612,6 +11288,10 @@ PrefabInstance:
     - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
       propertyPath: m_Name
       value: Roof Edge (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508383239850361608, guid: 04c8105b07754b94e9e147d91aaf2d20, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

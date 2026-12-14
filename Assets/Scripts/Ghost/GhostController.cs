@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
 
@@ -58,20 +59,51 @@ public class GhostController : MonoBehaviour
     [SerializeField] private float huntDuration = 20f;
 
     [SerializeField] private float huntSpeed = 2.5f;
-    [SerializeField] private float searchSpeed = 1.5f;
+    [SerializeField] private float searchSpeed = 0.8f;
     [SerializeField] private float catchDistance = 1f;
 
     [Header("Sight")] [SerializeField] private float sightRange = 12f;
+
+    [SerializeField] private float eyeHeight = 1.5f;
 
     [SerializeField] [Range(0f, 360f)] private float sightAngle = 110f;
     [SerializeField] private float senseRange = 1.5f;
     [SerializeField] private LayerMask sightMask = ~0;
 
-    [Header("Searching")] [SerializeField] private HidingSpot[] hidingSpots;
-
-    [SerializeField] private float searchRadius = 6f;
-    [SerializeField] [Range(0f, 1f)] private float spotCheckChance = 0.5f;
+    [Header("Searching")] [SerializeField] private int roomSweepPoints = 2;
     [SerializeField] private float spotCheckDuration = 1.5f;
+    [SerializeField] private Vector2 lingerRange = new(0.1f, 0.6f);
+
+    [Header("Chase")] [SerializeField] private float maxChaseSpeedMultiplier = 1.6f;
+
+    [SerializeField] private float chaseRampDuration = 8f;
+
+    [Header("Hearing")] [SerializeField] private VoiceRecognition voice;
+
+    [SerializeField] private Movement movement;
+    [SerializeField] private float voiceHearRange = 10f;
+    [SerializeField] private float footstepHearRange = 4f;
+
+    [Header("Electronics")] [SerializeField] private Flashlight flashlight;
+
+    [SerializeField] private float electronicsRange = 8f;
+    [SerializeField] private float interferenceRange = 10f;
+
+    [Header("Hunt Presence")] [SerializeField] private AudioSource huntAudio;
+
+    [SerializeField] private AudioClip spottedClip;
+    [SerializeField] private float spottedResetDelay = 1f;
+    [SerializeField] private Vector2 huntBedVolumeRange = new(0.4f, 1f);
+    [SerializeField] private AudioSource footstepSource;
+    [SerializeField] private AudioClip leftFootstep;
+    [SerializeField] private AudioClip rightFootstep;
+    [SerializeField] private Vector2 strideLengthRange = new(0.7f, 1.4f);
+    [SerializeField] private Vector2 footstepVolumeRange = new(0.5f, 1f);
+    [SerializeField] private Vector2 footstepPitchRange = new(0.92f, 1.08f);
+    [SerializeField] [Range(0f, 0.5f)] private float strideVariation = 0.1f;
+
+    [SerializeField] private Vector2 blinkVisibleRange = new(0.15f, 0.6f);
+    [SerializeField] private Vector2 blinkHiddenRange = new(0.05f, 0.3f);
 
     [Header("Evidence")] [SerializeField] private float emfRange = 1.5f;
 
@@ -85,13 +117,22 @@ public class GhostController : MonoBehaviour
         { "...behind you...", "...leave...", "...here...", "...mine...", "...so cold...", "...get out..." };
 
     private readonly List<(Vector3 position, int level, float until)> _emfSources = new();
-    private readonly List<HidingSpot> _searchedSpots = new();
+    private readonly List<Room> _visitedRooms = new();
     private float _nextActivityTime;
     private float _nextHuntTime;
     private float _nextWanderTime;
 
-    private Vector3 _lastKnownPosition;
     private bool _sawPlayer;
+    private Room _sweepRoom;
+    private int _sweepPointsLeft;
+    private bool _lingered;
+    private float _lingerUntil;
+    private float _chaseTime;
+    private float _nextBlinkTime;
+    private float _stepDistance;
+    private float _strideScale = 1f;
+    private float _lastSeenTime = float.NegativeInfinity;
+    private bool _leftFoot;
     private HidingSpot _checkingSpot;
     private float _checkUntil;
     private bool _exorcising;
@@ -106,6 +147,8 @@ public class GhostController : MonoBehaviour
     public float PlayerSanity => sanity.Value;
     public bool IsHunting { get; private set; }
     public bool IsBanished { get; private set; }
+
+    public static Action<bool> SwitchHuntMode;
 
     private bool Arrived =>
         !agent.pathPending && (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance);
@@ -139,15 +182,16 @@ public class GhostController : MonoBehaviour
 
         Wander();
         PlayAmbient();
-        if (Time.time < _nextActivityTime) return;
-        if (ShouldHunt())
-            StartCoroutine(Hunt());
         Keyboard keyboard = Keyboard.current;
-        if (keyboard.f4Key.isPressed)
+        
+        if (keyboard.f4Key.wasPressedThisFrame)
         {
             Debug.Log("Forcing hunt");
             StartCoroutine(Hunt());
         }
+        if (Time.time < _nextActivityTime) return;
+        if (ShouldHunt())
+            StartCoroutine(Hunt());
         else if (Type.OmenClip != null)
             StartCoroutine(OmenThenAct());
         else
@@ -223,6 +267,8 @@ public class GhostController : MonoBehaviour
         foreach (Room room in rooms)
             room.RestoreLights();
         agent.enabled = false;
+        huntAudio.Stop();
+        flashlight.SetInterference(false);
         transform.position = position;
         visual.enabled = true;
     }
@@ -373,19 +419,25 @@ public class GhostController : MonoBehaviour
     private IEnumerator Hunt()
     {
         IsHunting = true;
-        visual.enabled = true;
+        SwitchHuntMode?.Invoke(true);
         hud.ShowMessage(HudMessageId.HuntStarted);
         float duration = huntDuration * Type.HuntDurationMultiplier;
         foreach (Room room in rooms)
             StartCoroutine(Flicker(room, duration));
-        _lastKnownPosition = player.position;
+        huntAudio.Play();
         _sawPlayer = false;
+        _chaseTime = 0f;
+        _nextBlinkTime = 0f;
         _checkingSpot = null;
-        _searchedSpots.Clear();
-        agent.speed = searchSpeed * Type.HuntSpeedMultiplier;
-        agent.SetDestination(_lastKnownPosition);
+        _visitedRooms.Clear();
+        _sweepRoom = null;
+        _sweepPointsLeft = 0;
+        _lingered = true;
+        _lingerUntil = 0f;
+        agent.ResetPath();
         yield return new WaitForSeconds(duration);
-        visual.enabled = false;
+        SwitchHuntMode?.Invoke(false);
+        EndHuntEffects();
         IsHunting = false;
         _nextHuntTime = Time.time + huntCooldown;
         _nextWanderTime = 0f;
@@ -396,13 +448,31 @@ public class GhostController : MonoBehaviour
             hud.ShowMessage(HudMessageId.HuntEnded);
     }
 
+    private void EndHuntEffects()
+    {
+        visual.enabled = false;
+        huntAudio.Stop();
+        flashlight.SetInterference(false);
+    }
+
     private void HuntPlayer()
     {
+        UpdateBlink();
+        UpdateHuntAudio();
+        float distance = Vector3.Distance(transform.position, playerHead.position);
+        flashlight.SetInterference(distance <= interferenceRange);
+
         bool sees = CanSeePlayer();
+        if (sees && !_sawPlayer && Time.time - _lastSeenTime > spottedResetDelay)
+            tellSource.PlayOneShot(spottedClip);
+        if (sees) _lastSeenTime = Time.time;
+        _chaseTime = sees ? _chaseTime + Time.deltaTime : 0f;
         if (sees)
-            Chase();
-        else if (_sawPlayer && interactor.IsHidden)
-            BeginCheck(interactor.HidingSpot);
+            Pursue(huntSpeed * Mathf.Lerp(1f, maxChaseSpeedMultiplier, _chaseTime / chaseRampDuration));
+        else if (interactor.IsHidden && (_sawPlayer || CanSensePlayer(distance)))
+            CheckHidingSpot(interactor.HidingSpot, _sawPlayer ? huntSpeed : searchSpeed);
+        else if (!interactor.IsHidden && CanSensePlayer(distance))
+            Pursue(searchSpeed);
         _sawPlayer = sees;
 
         if (!interactor.IsHidden && FlatDistance(transform.position, player.position) <= catchDistance)
@@ -413,75 +483,153 @@ public class GhostController : MonoBehaviour
 
         if (sees) return;
         if (_checkingSpot != null)
+        {
             UpdateCheck();
-        else if (Arrived)
-            Search();
+            return;
+        }
+
+        if (!Arrived) return;
+        if (!_lingered)
+        {
+            _lingered = true;
+            _lingerUntil = Time.time + Random.Range(lingerRange.x, lingerRange.y);
+        }
+
+        if (Time.time < _lingerUntil) return;
+        Patrol();
+    }
+    
+
+    private void UpdateHuntAudio()
+    {
+        float speed = agent.velocity.magnitude;
+        float intensity = Mathf.Clamp01(speed / (huntSpeed * maxChaseSpeedMultiplier * Type.HuntSpeedMultiplier));
+        huntAudio.volume = Mathf.Lerp(huntBedVolumeRange.x, huntBedVolumeRange.y, intensity);
+        _stepDistance += speed * Time.deltaTime;
+        if (_stepDistance < Mathf.Lerp(strideLengthRange.x, strideLengthRange.y, intensity) * _strideScale) return;
+        _stepDistance = 0f;
+        _strideScale = 1f + Random.Range(-strideVariation, strideVariation);
+        _leftFoot = !_leftFoot;
+        footstepSource.pitch = Random.Range(footstepPitchRange.x, footstepPitchRange.y);
+        footstepSource.PlayOneShot(_leftFoot ? leftFootstep : rightFootstep,
+            Mathf.Lerp(footstepVolumeRange.x, footstepVolumeRange.y, intensity) * Random.Range(0.85f, 1f));
     }
 
-    private void Chase()
+    private void UpdateBlink()
     {
-        _lastKnownPosition = player.position;
+        if (Time.time < _nextBlinkTime) return;
+        visual.enabled = !visual.enabled;
+        Vector2 range = visual.enabled ? blinkVisibleRange : blinkHiddenRange;
+        _nextBlinkTime = Time.time + Random.Range(range.x, range.y);
+    }
+
+    private bool CanSensePlayer(float distance)
+    {
+        if (voice.IsSpeaking && distance <= voiceHearRange) return true;
+        if (!interactor.IsHidden && movement.Input != Vector2.zero && distance <= footstepHearRange) return true;
+        return UsingElectronics() && distance <= electronicsRange;
+    }
+
+    private bool UsingElectronics()
+    {
+        return flashlight.IsOn || headCamera.NightVisionActive || interactor.Held is Tool { IsOn: true };
+    }
+
+    private void Pursue(float speed)
+    {
         _checkingSpot = null;
-        _searchedSpots.Clear();
-        agent.speed = huntSpeed * Type.HuntSpeedMultiplier;
-        agent.SetDestination(_lastKnownPosition);
+        _visitedRooms.Clear();
+        _lingered = false;
+        Room room = FindRoom(player.position);
+        if (room != null)
+            SweepRoom(room);
+        else
+            _sweepPointsLeft = 0;
+        agent.speed = speed * Type.HuntSpeedMultiplier;
+        agent.SetDestination(player.position);
+    }
+
+    private void CheckHidingSpot(HidingSpot spot, float speed)
+    {
+        if (_checkingSpot == spot) return;
+        BeginCheck(spot);
+        agent.speed = speed * Type.HuntSpeedMultiplier;
     }
 
     private bool CanSeePlayer()
     {
         if (interactor.IsHidden) return false;
-        Vector3 eye = transform.position;
+        Vector3 eye = transform.position + Vector3.up * (eyeHeight - agent.baseOffset);
         Vector3 toPlayer = playerHead.position - eye;
         float distance = toPlayer.magnitude;
         if (distance > sightRange) return false;
-        if (distance > senseRange && Vector3.Angle(transform.forward, toPlayer) > sightAngle * 0.5f) return false;
-        return !Physics.Raycast(eye, toPlayer / distance, out RaycastHit hit, distance, sightMask,
-                   QueryTriggerInteraction.Ignore) || hit.transform.IsChildOf(player);
+        Vector3 flatToPlayer = new(toPlayer.x, 0f, toPlayer.z);
+        if (distance > senseRange && Vector3.Angle(transform.forward, flatToPlayer) > sightAngle * 0.5f) return false;
+        bool visible = !Physics.Raycast(eye, toPlayer / distance, out RaycastHit hit, distance, sightMask,
+                           QueryTriggerInteraction.Ignore) || hit.transform.IsChildOf(player);
+        Debug.DrawLine(eye, visible ? playerHead.position : hit.point, visible ? Color.green : Color.red);
+        return visible;
     }
 
-    private void Search()
+    private void Patrol()
     {
         agent.speed = searchSpeed * Type.HuntSpeedMultiplier;
-        HidingSpot spot = NearestUnsearchedSpot();
-        if (spot != null)
-        {
-            _searchedSpots.Add(spot);
-            if (Random.value < spotCheckChance)
-            {
-                BeginCheck(spot);
-                return;
-            }
-        }
+        _lingered = false;
+        if (_sweepPointsLeft <= 0)
+            SweepRoom(NextRoom());
 
-        Vector2 offset = Random.insideUnitCircle * searchRadius;
-        if (TrySamplePoint(_lastKnownPosition + new Vector3(offset.x, 0f, offset.y), out Vector3 point))
+        _sweepPointsLeft--;
+        if (TryGetRoomPoint(_sweepRoom, out Vector3 point))
             agent.SetDestination(point);
     }
 
-    private HidingSpot NearestUnsearchedSpot()
+    private void SweepRoom(Room room)
     {
-        HidingSpot nearest = null;
-        float nearestDistance = float.MaxValue;
-        foreach (HidingSpot spot in hidingSpots)
+        _sweepRoom = room;
+        _sweepPointsLeft = roomSweepPoints;
+        if (!_visitedRooms.Contains(room))
+            _visitedRooms.Add(room);
+    }
+
+    private Room NextRoom()
+    {
+        if (_visitedRooms.Count >= rooms.Length)
         {
-            if (_searchedSpots.Contains(spot)) continue;
-            Vector3 position = spot.ExitPoint.position;
-            if (FlatDistance(position, _lastKnownPosition) > searchRadius) continue;
-            float distance = FlatDistance(position, transform.position);
-            if (distance >= nearestDistance) continue;
-            nearest = spot;
-            nearestDistance = distance;
+            _visitedRooms.Clear();
+            if (_sweepRoom != null)
+                _visitedRooms.Add(_sweepRoom);
         }
 
-        return nearest;
+        Room nearest = null;
+        Room secondNearest = null;
+        float nearestDistance = float.MaxValue;
+        float secondDistance = float.MaxValue;
+        foreach (Room room in rooms)
+        {
+            if (_visitedRooms.Contains(room)) continue;
+            float distance = room.DistanceTo(transform.position);
+            if (distance < nearestDistance)
+            {
+                secondNearest = nearest;
+                secondDistance = nearestDistance;
+                nearest = room;
+                nearestDistance = distance;
+            }
+            else if (distance < secondDistance)
+            {
+                secondNearest = room;
+                secondDistance = distance;
+            }
+        }
+
+        if (nearest == null) return _sweepRoom;
+        return secondNearest != null && Random.value < 0.5f ? secondNearest : nearest;
     }
 
     private void BeginCheck(HidingSpot spot)
     {
         _checkingSpot = spot;
         _checkUntil = 0f;
-        if (!_searchedSpots.Contains(spot))
-            _searchedSpots.Add(spot);
         agent.SetDestination(spot.ExitPoint.position);
     }
 
@@ -502,11 +650,16 @@ public class GhostController : MonoBehaviour
         }
 
         _checkingSpot = null;
+        _lingered = true;
+        _lingerUntil = 0f;
     }
 
     private void Catch(string reason)
     {
         agent.isStopped = true;
+        huntAudio.Stop();
+        flashlight.SetInterference(false);
+        visual.enabled = true;
         gameManager.Lose(reason);
     }
 
@@ -522,7 +675,7 @@ public class GhostController : MonoBehaviour
         IsBanished = true;
         IsHunting = false;
         agent.enabled = false;
-        visual.enabled = false;
+        EndHuntEffects();
         foreach (Room room in rooms)
             room.RestoreLights();
         gameManager.Win(Type.GhostName, BoundObject.DisplayName);

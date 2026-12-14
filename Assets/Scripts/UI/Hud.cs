@@ -19,6 +19,7 @@ public class Hud : MonoBehaviour
     private readonly StringBuilder _builder = new();
 
     private readonly List<(string text, float until)> _messages = new();
+    private bool _messagesDirty = true;
 
     private void Update()
     {
@@ -31,7 +32,9 @@ public class Hud : MonoBehaviour
         promptRoot.SetActive(prompt.Length > 0);
         promptText.text = prompt;
         
-        _messages.RemoveAll(message => Time.time > message.until);
+        if (_messages.RemoveAll(message => Time.time > message.until) > 0) _messagesDirty = true;
+        if (!_messagesDirty) return;
+        _messagesDirty = false;
         messageRoot.SetActive(_messages.Count > 0);
         _builder.Clear();
         for (int i = 0; i < _messages.Count; i++)
@@ -51,6 +54,7 @@ public class Hud : MonoBehaviour
     public void ShowMessage(HudMessage message, params object[] args)
     {
         _messages.Add((message.Format(args), Time.time + message.Duration));
+        _messagesDirty = true;
     }
 
     public string Format(HudMessageId id, params object[] args)

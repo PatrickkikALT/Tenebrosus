@@ -10,7 +10,7 @@ public class SacrificeAltar : MonoBehaviour, IInteractable
     public string GetPrompt(PlayerInteractor player)
     {
         if (player.Book != null && !ritual.IsActive) return "[E] Begin the exorcism";
-        return ritual.IsAwaiting && player.Held is RitualItem item ? $"[E] Sacrifice the {item.DisplayName}" : displayName;
+        return ritual.IsAwaiting && player.Held is RitualItem item ? player.FormatPrompt("[E] Sacrifice the {0}", item.DisplayName) : displayName;
     }
 
     public void Interact(PlayerInteractor player)

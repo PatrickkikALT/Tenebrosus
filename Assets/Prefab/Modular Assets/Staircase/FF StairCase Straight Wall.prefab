@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: d37b60fd53bc6354ca32bd94ad304049, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bfee5ae6cac5a44418f9472978c24d3f, type: 2}
     - target: {fileID: 919132149155446097, guid: d37b60fd53bc6354ca32bd94ad304049, type: 3}
       propertyPath: m_Name
       value: FF StairCase Straight Wall

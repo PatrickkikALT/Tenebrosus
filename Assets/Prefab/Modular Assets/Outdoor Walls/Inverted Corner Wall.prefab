@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 8a008b0a5f4c2834bbb4b6b67e79682e, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 97abd7521bbac3249a9a5bcc19884d86, type: 2}
     - target: {fileID: 919132149155446097, guid: 8a008b0a5f4c2834bbb4b6b67e79682e, type: 3}
       propertyPath: m_Name
       value: Inverted Corner Wall

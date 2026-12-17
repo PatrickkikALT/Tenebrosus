@@ -48,10 +48,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -5477503927708210577, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ad83cde22b228eb4c945a1e83c4176d7, type: 2}
     - target: {fileID: 919132149155446097, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
       propertyPath: m_Name
       value: Front Door
       objectReference: {fileID: 0}
+    - target: {fileID: 2493585090129491033, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2493585090129491033, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ad83cde22b228eb4c945a1e83c4176d7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -59,44 +71,22 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3520938345983810021, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5324165800909062646}
-    - targetCorrespondingSourceObject: {fileID: -2805489978724090718, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 3498328071831573420, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6052623362636694269}
-    - targetCorrespondingSourceObject: {fileID: -2805489978724090718, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2789565826527285679}
-    - targetCorrespondingSourceObject: {fileID: -2805489978724090718, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8963922891631897189}
+      addedObject: {fileID: 5345352272150079544}
   m_SourcePrefab: {fileID: 100100000, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
---- !u!1 &4108628074157756139 stripped
+--- !u!1 &5807580929348723173 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: -2805489978724090718, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
+  m_CorrespondingSourceObject: {fileID: 3498328071831573420, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
   m_PrefabInstance: {fileID: 6923196793042088521}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6052623362636694269
-MonoBehaviour:
+--- !u!64 &5345352272150079544
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4108628074157756139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a1457c937bb38e3d9b547f39d52243f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  openAngle: -90
-  speed: 4
-  audioSource: {fileID: 8963922891631897189}
-  creakClip: {fileID: 8300000, guid: c97eb5bffcb3381f4a66dacd62945b2b, type: 3}
---- !u!65 &2789565826527285679
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4108628074157756139}
+  m_GameObject: {fileID: 5807580929348723173}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -108,106 +98,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.0500002, y: 2.0499997, z: 0.2218765}
-  m_Center: {x: -0.5249996, y: 0.000000059604645, z: 0.023437321}
---- !u!82 &8963922891631897189
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4108628074157756139}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
-  m_Volume: 0.545
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8736567848159769920, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}
 --- !u!1 &5821113659691051948 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3520938345983810021, guid: 238d38e4b4bf0b54dbd0f7e70b54a4e0, type: 3}

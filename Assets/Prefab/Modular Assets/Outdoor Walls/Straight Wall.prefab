@@ -48,6 +48,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 3eb794a88f48c3741b44b066eccb3a26, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2472f795a4f5def4a914190c1bdfd2bb, type: 2}
     - target: {fileID: 919132149155446097, guid: 3eb794a88f48c3741b44b066eccb3a26, type: 3}
       propertyPath: m_Name
       value: Straight Wall
